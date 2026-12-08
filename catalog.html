@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mugalim Market — каталог</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eef4fb}
+a{color:#0d4f86;text-decoration:none}a:hover{color:#0d7bc4}
+.card{transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease}
+.card:hover{transform:perspective(900px) rotateX(6deg) rotateY(-6deg) translateY(-8px);box-shadow:18px 34px 60px -28px rgba(11,31,58,.45)}
+</style>
+
+</head><body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+
+<div style="font-family:Nunito,'Segoe UI',sans-serif;color:#0d4f86;background:#eef4fb;min-height:100vh">
+
+<header style="background:#fff;border-bottom:1px solid #dbe6f2">
+<div style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+<a href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px"><svg style="display:block;flex:none" xmlns="http://www.w3.org/2000/svg" width="131" height="52" viewBox="0 0 960 380" role="img" aria-label="Mugalim Market"><defs>
+<radialGradient id="hwy" cx=".32" cy=".28" r=".78"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#d99400"/></radialGradient>
+<linearGradient id="hwbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c86cf"/><stop offset=".55" stop-color="#0f5a96"/><stop offset="1" stop-color="#0b3a63"/></linearGradient>
+<pattern id="hwgrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/></pattern>
+<filter id="hwsh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#04182c" flood-opacity=".3"/></filter>
+</defs><text x="70" y="250" font-family="Fredoka,Nunito,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="220" fill="#0d4f86">mugalım</text><g filter="url(#hwsh)"><circle cx="669" cy="94" r="26" fill="url(#hwy)"/></g><ellipse cx="661" cy="85" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 661 85)"/><g transform="translate(96 124) rotate(-22) scale(.56)" filter="url(#hwsh)"><path d="M-60 26V66Q0 92 60 66V26Z" fill="#0b2a4a"/><path d="M0 -50L136 0L0 50L-136 0Z" fill="#0b2a4a" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/><path d="M0 0L-100 26V92" fill="none" stroke="#ffc93c" stroke-width="8" stroke-linecap="round"/><circle cx="-100" cy="100" r="15" fill="url(#hwy)"/></g><rect x="636" y="284" width="270" height="72" rx="36" fill="#ffc93c"/><text x="771" y="336" text-anchor="middle" font-family="Fredoka,Nunito,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="50" letter-spacing="5" fill="#0f1f33">market</text></svg></a>
+<div style="flex:1 1 360px;display:flex;align-items:center;gap:10px;background:#e3edf7;border-radius:12px;padding:0 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5b70" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<label for="cq" style="position:absolute;left:-9999px">Поиск</label>
+<input id="cq" value="{{query}}" onChange="{{onQuery}}" placeholder="Поиск по названию и описанию" style="flex:1;border:0;background:transparent;outline:none;font:500 15px Nunito,sans-serif;padding:13px 0;color:#0d4f86">
+</div>
+<a href="index.html" style="background:#0d4f86;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px">Корзина · 2</a>
+</div>
+</header>
+
+<div style="max-width:1280px;margin:0 auto;padding:40px 32px 80px">
+<div style="font-size:14px;color:#4a5b70;margin-bottom:10px"><a href="index.html" style="color:#4a5b70">Главная</a> / Каталог</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px">
+<h1 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:48px;letter-spacing:-.01em">Каталог документов</h1>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#4a5b70">
+<label for="sort">Сортировка</label>
+<select id="sort" style="border:1px solid #dbe6f2;border-radius:10px;padding:11px 14px;font:700 14px Nunito,sans-serif;color:#0d4f86;background:#fff">
+<option>Сначала популярные</option><option>Сначала новые</option><option>Сначала дешёвые</option><option>Сначала дорогие</option>
+</select>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<!-- FILTERS -->
+<aside style="flex:1 1 260px;max-width:300px;background:#fff;border:1px solid #dbe6f2;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Фильтры</b><button onClick="{{reset}}" style="border:0;background:none;color:#0d7bc4;font:700 13px Nunito,sans-serif;cursor:pointer;padding:8px 0">Сбросить</button></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#4a5b70">{{g.title}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" style="cursor:pointer;border-radius:10px;padding:9px 12px;font:700 13px Nunito,sans-serif;border:1px solid {{o.border}};background:{{o.bg}};color:{{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#4a5b70">ЦЕНА, СОМ</span>
+<div style="display:flex;gap:8px">
+<label style="flex:1;font-size:12px;color:#4a5b70">от<input placeholder="0" style="width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #dbe6f2;border-radius:10px;padding:10px;font:600 14px Nunito,sans-serif"></label>
+<label style="flex:1;font-size:12px;color:#4a5b70">до<input placeholder="1000" style="width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #dbe6f2;border-radius:10px;padding:10px;font:600 14px Nunito,sans-serif"></label>
+</div>
+</div>
+</aside>
+
+<!-- RESULTS -->
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<div style="font-size:14px;color:#4a5b70">Найдено: <b style="color:#0d4f86">{{count}}</b></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="6">
+<div class="card" onClick="{{p.more}}" style="cursor:pointer;background:#fff;border:1px solid #dbe6f2;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
+<div style="background:{{p.tint}};height:200px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;position:relative">
+<span style="position:absolute;z-index:1;top:14px;left:14px;background:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:7px">{{p.kind}}</span>
+<sc-if value="{{p.hasSrc}}" hint-placeholder-val="{{false}}"><img src="{{p.src}}" alt="{{p.title}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"></sc-if><sc-if value="{{p.noSrc}}" hint-placeholder-val="{{true}}"><div style="width:120px;height:140px;background:#fff;border-radius:9px 9px 0 0;box-shadow:0 -8px 24px -12px rgba(11,31,58,.25);padding:13px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:11px;line-height:1.2">{{p.short}}</span>
+<span style="height:4px;background:#e3edf7;border-radius:2px"></span><span style="height:4px;background:#e3edf7;border-radius:2px;width:80%"></span><span style="height:4px;background:#e3edf7;border-radius:2px;width:90%"></span><span style="height:4px;background:#e3edf7;border-radius:2px;width:60%"></span>
+</div></sc-if>
+</div>
+<div style="padding:18px;display:flex;flex-direction:column;gap:9px;flex:1">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:#4a5b70;background:#e3edf7;padding:4px 8px;border-radius:6px">{{p.grade}}</span><span style="font-size:12px;font-weight:700;color:#4a5b70;background:#e3edf7;padding:4px 8px;border-radius:6px">{{p.lang}}</span><span style="font-size:12px;font-weight:700;color:#4a5b70;background:#e3edf7;padding:4px 8px;border-radius:6px">{{p.fmt}}</span></div>
+<div style="font-weight:800;font-size:16px;line-height:1.35">{{p.title}}</div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:6px"><span style="font-weight:800;font-size:19px">{{p.price}} <span style="font-size:13px;color:#4a5b70">сом</span></span><button onClick="{{p.more}}" style="cursor:pointer;border:0;background:#e9f2fb;color:#0d4f86;border-radius:10px;padding:9px 13px;font:800 14px Nunito,sans-serif">Подробнее</button></div>
+</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasDet}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeDet}}" style="position:fixed;inset:0;z-index:50;background:rgba(6,30,56,.55);display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;overflow:auto">
+<div role="dialog" aria-modal="true" aria-label="{{det.title}}" onClick="{{stop}}" class="pop" style="background:#fff;border-radius:26px;max-width:880px;width:100%;display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)">
+<div style="flex:1 1 280px;background:{{det.tint}};min-height:340px;position:relative;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{det.hasSrc}}" hint-placeholder-val="{{true}}"><img src="{{det.src}}" alt="{{det.title}}" style="width:78%;border-radius:8px;box-shadow:0 24px 50px -20px rgba(11,31,58,.5)"></sc-if>
+<sc-if value="{{det.noSrc}}" hint-placeholder-val="{{false}}"><span style="background:#fff;border-radius:12px;padding:30px 24px;font-weight:900;font-size:18px;text-align:center;max-width:70%">{{det.short}}</span></sc-if>
+</div>
+<div style="flex:1.3 1 360px;padding:28px 30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><span style="background:#e9f2fb;color:#0d4f86;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:7px">{{det.kind}}</span><button onClick="{{closeDet}}" aria-label="Закрыть" style="cursor:pointer;border:0;background:#eef4fb;border-radius:50%;width:34px;height:34px;font:900 18px Nunito,sans-serif;color:#0f1f33">×</button></div>
+<h2 style="margin:0;font-weight:900;font-size:24px;line-height:1.25">{{det.title}}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{det.rows}}" as="r" hint-placeholder-count="6"><div style="background:#f5f9fd;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column"><span style="font-size:12px;color:#4a5b70;font-weight:700">{{r.k}}</span><b style="font-size:14px">{{r.v}}</b></div></sc-for>
+</div>
+<sc-if value="{{det.std}}" hint-placeholder-val="{{true}}"><div style="display:flex;gap:8px;align-items:center;background:#e8f7ef;color:#11643d;border-radius:10px;padding:8px 11px;font-size:13px;font-weight:800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11643d" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>По госстандарту КР и Базисному учебному плану 2026–2027</div></sc-if>
+<sc-if value="{{det.hasPer}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:13px;color:#4a5b70">КУПИТЬ НА</b><div role="group" aria-label="Срок" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{det.pers}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="cursor:pointer;border:1px solid {{o.border}};background:{{o.bg}};color:{{o.fg}};border-radius:12px;padding:8px 12px;font:800 13px Nunito,sans-serif;display:flex;flex-direction:column;align-items:flex-start;gap:1px">{{o.label}}<span style="font-size:11px;font-weight:700;opacity:.75">{{o.sub}}</span></button></sc-for></div><span style="font-size:12.5px;color:#4a5b70">Весь год стоит дороже одной четверти, но дешевле, чем покупать четверти по отдельности.</span></div></sc-if>
+<p style="margin:0;font-size:14.5px;line-height:1.6;color:#33445a">{{det.about}}</p>
+<sc-if value="{{det.is5e}}" hint-placeholder-val="{{false}}"><div style="border:1px solid #e3edf7;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<b style="font-size:14px">Модель 5E — 5 этапов каждого урока</b>
+<sc-for list="{{stages5e}}" as="e" hint-placeholder-count="5"><div style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45"><span style="flex:none;width:12px;height:12px;border-radius:50%;background:{{e.c}};margin-top:4px"></span><span><b>{{e.n}}</b> — {{e.d}}</span></div></sc-for>
+<span style="font-size:13.5px;color:#0d4f86;font-weight:800">На каждой странице «Мектеп, Мугалим, Класс» — впишутся данные вашей школы.</span>
+</div></sc-if>
+<div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:6px"><b style="font-size:22px">{{det.price}} <span style="font-size:14px;color:#4a5b70">сом</span></b><a href="cart.html" class="btn" style="margin-left:auto;background:#ffc93c;color:#0f1f33;border-radius:12px;padding:12px 18px;font-weight:900">В корзину</a><a href="product.html" style="border:1px solid #dbe6f2;border-radius:12px;padding:12px 16px;font-weight:800;color:#0d4f86">Страница товара</a></div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="background:#fff;border:1px dashed #dbe6f2;border-radius:20px;padding:48px;text-align:center;color:#4a5b70">Ничего не найдено. Попробуйте изменить фильтры.</div></sc-if>
+</div>
+</div>
+</div>
+</div>
+</script>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { cat:'Все', subj:'Все', grade:'Все', qtr:'Все', year:'Все', lang:'Все', fmt:'Все', query:'', det:-1, per:'II' }; }
+  renderVals() {
+    const data = [
+      { kind:'КТП', cat:'КТП', short:'Англис тили 7 кл.', title:'КТП «Англис тили» 7 класс (11-жылдык)', src:'img/ktp_eng7.jpg', grade:'7', lang:'Кырг.', fmt:'DOCX + PDF', tint:'#dfe5f2' },
+      { kind:'КТП', cat:'КТП', short:'1 класс · комплект', title:'КТП 1 класс — 8 предметов, кыргызские школы', src:'img/ktp_math1.jpg', grade:'1', lang:'Кырг.', fmt:'DOCX + PDF', tint:'#dcebfa' },
+      { kind:'КТП', cat:'КТП', short:'1 класс · комплект', title:'КТП 1 класс — 8 предметов, русские школы', grade:'1', lang:'Рус.', fmt:'DOCX + PDF', tint:'#dcebfa' },
+      { kind:'КТП', cat:'КТП', short:'Русский язык 5 кл.', title:'КТП «Русский язык» 5 класс (Ладыженская)', src:'img/ktp_rus5.jpg', grade:'5', lang:'Рус.', fmt:'DOCX + PDF', tint:'#fff3cf' },
+      { kind:'КТП', cat:'КТП', short:'География 9 кл.', title:'КТП «География» 9 класс', src:'img/ktp_geo9.jpg', grade:'9', lang:'Кырг.', fmt:'DOCX + PDF', tint:'#e3edf7' },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Англис тили 3–9', title:'Поурочный план 5E — Англис тили 3–9 класс, полный комплект', src:'img/kun_eng.jpg', grade:'3–9', lang:'Кырг.', fmt:'DOCX', tint:'#dfe5f2', is5e:true, pages:112 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Англис тили 5 кл.', title:'Поурочный план 5E — Англис тили 5 класс (12-летка)', src:'img/eng5.jpg', grade:'5', lang:'Кырг.', fmt:'DOCX', tint:'#dcebfa', is5e:true, pages:15 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Информатика 5–9', title:'Поурочный план 5E — Информатика 5–9 класс, полный комплект', src:'img/kun_inf.jpg', grade:'5–9', lang:'Кырг.', fmt:'DOCX', tint:'#fff3cf', is5e:true, pages:48 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Кыргыз тили 5–9', title:'Поурочный план 5E — Кыргыз тили 5–9 класс, полный комплект', src:'img/kun_kyr.jpg', grade:'5–9', lang:'Кырг.', fmt:'DOCX', tint:'#e3edf7', is5e:true, pages:110 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Кыргыз адабияты 5–9', title:'Поурочный план 5E — Кыргыз адабияты 5–9 класс', src:'img/kadab.jpg', grade:'5–9', lang:'Кырг.', fmt:'DOCX', tint:'#dfe5f2', is5e:true, pages:86 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Тарых 5–9', title:'Поурочный план 5E — Тарых (история) 5–9 класс', src:'img/taryh.jpg', grade:'5–9', lang:'Кырг.', fmt:'DOCX', tint:'#dcebfa', is5e:true, pages:80 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Русский язык 3–9', title:'Поурочный план 5E — Русский язык и литература 3–9 класс', src:'img/rus.jpg', grade:'3–9', lang:'Рус.', fmt:'DOCX', tint:'#fff3cf', is5e:true, pages:120 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Биология 9 кл.', title:'Поурочный план 5E — Биология 9 класс', src:'img/kun_bio.jpg', grade:'9', lang:'Кырг.', fmt:'DOCX', tint:'#e3edf7', is5e:true, pages:15 },
+      { kind:'ПОУРОЧНЫЙ ПЛАН · 5E', cat:'Поурочные планы', short:'Көркөм өнөр 1 кл.', title:'Поурочный план 5E — Көркөм өнөр жана технология 1 класс + календарь учебного года', src:'img/korkom1.jpg', grade:'1', lang:'Кырг.', fmt:'DOCX', tint:'#dfe5f2', is5e:true, pages:33 },
+      { kind:'ПРИКАЗ', cat:'Приказы', short:'Начало уч. года', title:'Приказ о начале 2026–2027 учебного года', grade:'Админ.', lang:'Кырг.', fmt:'DOCX', tint:'#e3edf7' },
+      { kind:'ПРОТОКОЛ', cat:'Приказы', short:'Педсовет', title:'Протокол педагогического совета — шаблон', grade:'Админ.', lang:'Рус.', fmt:'DOCX', tint:'#dfe5f2' },
+      { kind:'ПРОТОКОЛ', cat:'Приказы', short:'Род. собрание', title:'Протокол родительского собрания', grade:'Админ.', lang:'Кырг.', fmt:'DOCX', tint:'#dcebfa' },
+      { kind:'ОТЧЁТ', cat:'Приказы', short:'Годовой отчёт', title:'Годовой отчёт школы', grade:'Админ.', lang:'Рус.', fmt:'DOCX', tint:'#fff3cf' },
+      { kind:'ИНСТРУКЦИЯ', cat:'Приказы', short:'Должн. инструкции', title:'Должностные инструкции работников школы', grade:'Админ.', lang:'Рус.', fmt:'DOCX', tint:'#e3edf7' },
+      { kind:'ГРАФИК', cat:'Приказы', short:'Кезекчилик', title:'График дежурства учителей', grade:'Админ.', lang:'Кырг.', fmt:'DOCX', tint:'#dfe5f2' },
+      { kind:'МЕТОДИЧКА', cat:'Методички', short:'Рабочие листы', title:'Рабочие листы «Математика» 1 класс', grade:'1', lang:'Рус.', fmt:'DOCX', tint:'#dcebfa' },
+      { kind:'ТЕСТЫ', cat:'Методички', short:'Контрольные', title:'Контрольные работы с ответами, 5 класс', grade:'5', lang:'Кырг.', fmt:'DOCX', tint:'#fff3cf' },
+      { kind:'ПРЕЗЕНТАЦИЯ', cat:'Методички', short:'Презентации', title:'Презентации к урокам информатики', grade:'7', lang:'Кырг.', fmt:'PPTX', tint:'#dfe5f2' },
+      { kind:'КЛ. РУК.', cat:'Другие', short:'Папка кл. рук.', title:'Папка классного руководителя — комплект', grade:'Учителю', lang:'Рус.', fmt:'DOCX', tint:'#e3edf7' }
+    ].map((d, id) => {
+      const T = d.title;
+      const subj = /Англис|English/.test(T)?'Англис тили':/Информатик/.test(T)?'Информатика':/Математик/.test(T)?'Математика':/Русск/.test(T)?'Русский язык':/адабият/.test(T)?'Кыргыз адабияты':/Тарых/.test(T)?'Тарых':/Көркөм/.test(T)?'Көркөм өнөр':/Кыргыз/.test(T)?'Кыргыз тили':/Биолог/.test(T)?'Биология':/Географ/.test(T)?'География':/Физик/.test(T)?'Физика':/Хими/.test(T)?'Химия':'—';
+      const qtrs = d.is5e ? ['II','III','IV','Весь год'] : d.cat==='КТП' ? ['Весь год'] : [];
+      const qtr = d.is5e ? 'II · III · IV или весь год' : d.cat==='КТП' ? 'Весь учебный год' : '—';
+      return { ...d, subj, qtr, qtrs, year:'2026–2027', price:'[ЦЕНА]', src:d.src||'', hasSrc:!!d.src, noSrc:!d.src, is5e:!!d.is5e, pagesTxt: d.pages ? d.pages + ' стр.' : '', id, more: () => this.setState({ det: id, per: d.is5e ? 'II' : 'Весь год' }) };
+    });
+    const s = this.state;
+    const q = s.query.trim().toLowerCase();
+    const dd = s.det >= 0 ? data.find(x => x.id === s.det) : null;
+    const about = (d) => d.is5e ? 'Готовые поурочные планы на всю четверть по модели 5E. Каждый урок: тема, цели (обучающая, развивающая, воспитательная), ожидаемые результаты, ресурсы, этапы с минутами, домашнее задание и рефлексия. Файл DOCX — можно править под свой класс.'
+      : d.cat === 'КТП' ? 'Календарно-тематический план на учебный год: темы по четвертям, количество часов и даты. DOCX — для правки, PDF — для печати и сдачи завучу. Школа, учитель и год впишутся автоматически.'
+      : d.fmt === 'PPTX' ? 'Готовые слайды к урокам. Можно менять текст и картинки в PowerPoint.'
+      : 'Шаблон в DOCX, оформлен по правилам делопроизводства КР: бланк на двух языках, реквизиты, подписи. Данные вашей школы впишутся автоматически, текст можно править.';
+    const det = dd ? { ...dd, about: about(dd), rows: [
+      { k:'Класс', v: dd.grade }, { k:'Язык', v: dd.lang === 'Кырг.' ? 'Кыргызский' : dd.lang === 'Рус.' ? 'Русский' : dd.lang },
+      { k:'Формат', v: dd.fmt }, { k:'Учебный год', v: dd.year },
+      { k: dd.is5e ? 'Срок' : 'Четверть', v: dd.is5e ? (s.per === 'Весь год' ? 'Весь учебный год' : s.per + ' четверть') : dd.cat === 'КТП' ? 'Весь учебный год' : 'Весь год' }, { k:'Объём', v: dd.pagesTxt || '[—] стр.' } ],
+      price: dd.is5e ? (s.per === 'Весь год' ? '[ЦЕНА ЗА ГОД]' : '[ЦЕНА ЗА ЧЕТВЕРТЬ]') : dd.cat === 'КТП' ? '[ЦЕНА ЗА ГОД]' : dd.price,
+      hasPer: dd.is5e, std: dd.cat === 'КТП' || dd.is5e,
+      pers: dd.is5e ? dd.qtrs.map(v => { const on = s.per === v; const ready = v === 'II' || v === 'Весь год'; return { label: v === 'Весь год' ? 'Весь год' : v + ' четверть', sub: v === 'Весь год' ? 'выгоднее' : ready ? 'готово' : 'готовится', pick: () => this.setState({ per: v }), bg: on ? '#0d4f86' : '#fff', fg: on ? '#fff' : '#0d4f86', border: on ? '#0d4f86' : '#dbe6f2', pressed: on ? 'true' : 'false' }; }) : [] } : { title:'', rows:[], tint:'#fff', is5e:false, hasSrc:false, noSrc:false, hasPer:false, std:false, pers:[] };
+    const items = data.filter(d =>
+      (s.cat==='Все'||d.cat===s.cat) && (s.lang==='Все'||d.lang===s.lang) && (s.fmt==='Все'||d.fmt.includes(s.fmt)) &&
+      (s.grade==='Все'||(() => { const m = d.grade.match(/^(\d+)(?:–(\d+))?/); if (!m) return false; const a = +m[1], b = +(m[2]||m[1]), g = +s.grade; return g >= a && g <= b; })()) && (s.subj==='Все'||d.subj===s.subj) && (s.qtr==='Все'||d.qtrs.includes(s.qtr)) && (s.year==='Все'||d.year===s.year) && (!q||d.title.toLowerCase().includes(q)));
+    const mk = (key, title, list, names) => ({ title, opts: ['Все', ...list].map((v, i) => {
+      const on = s[key]===v;
+      return { label: names && i > 0 ? names[i-1] : v, pick:() => this.setState({ [key]: v }), bg: on?'#0d4f86':'#fff', fg: on?'#fff':'#0d4f86', border: on?'#0d4f86':'#dbe6f2' };
+    }) });
+    return {
+      det, hasDet: !!dd, closeDet: () => this.setState({ det: -1 }), stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      stages5e: [['Вовлечение','Кызыктыруу: вопрос или история, которые будят интерес','#0d7bc4'],['Исследование','Изилдөө: ученики сами ищут ответ в паре или группе','#22c08a'],['Объяснение','Түшүндүрүү: учитель вводит понятия и правила','#e5484d'],['Применение','Колдонуу: практика на новом материале','#f59e0b'],['Оценка','Баалоо: проверка, самооценка и рефлексия','#8b5cf6']].map(([n,d,c]) => ({ n, d, c })),
+      query: s.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      reset: () => this.setState({ cat:'Все', subj:'Все', grade:'Все', qtr:'Все', year:'Все', lang:'Все', fmt:'Все', query:'' }),
+      groups: [
+        mk('cat','КАТЕГОРИЯ',['КТП','Поурочные планы','Приказы','Методички','Другие']),
+        mk('subj','ПРЕДМЕТ (БАЗИСНЫЙ ПЛАН КР)',['Кыргыз тили','Кыргыз адабияты','Русский язык','Русская литература','Англис тили','Математика','Алгебра','Геометрия','Информатика','Физика','Химия','Биология','География','Тарых','Адам жана коом','Мекен таануу','Көркөм өнөр','Музыка','Технология','Дене тарбия']),
+        mk('qtr','ЧЕТВЕРТЬ / СРОК',['I','II','III','IV','Весь год']),
+        mk('year','УЧЕБНЫЙ ГОД',['2026–2027']),
+        mk('grade','КЛАСС',['1','2','3','4','5','6','7','8','9','10','11']),
+        mk('lang','ЯЗЫК ОБУЧЕНИЯ',['Кырг.','Рус.'],['Кыргызский','Русский']),
+        mk('fmt','ФОРМАТ',['DOCX','PDF','PPTX'])
+      ],
+      items, count: items.length, empty: items.length === 0
+    };
+  }
+}
+
+DCLite.mount(Component, document.getElementById('app'), document.getElementById('tpl').textContent);
+</script>
+</body></html>

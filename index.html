@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mugalim Market — главная</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eef4fb}
+a{color:#0f1f33;text-decoration:none}a:hover{color:#0d7bc4}
+.card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+.card:hover{transform:perspective(900px) rotateX(6deg) rotateY(-6deg) translateY(-8px);box-shadow:18px 34px 60px -28px rgba(21,35,63,.45)}
+.card .ic{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover .ic{transform:rotateY(360deg)}
+.btn{transition:background .2s,transform .2s;position:relative;overflow:hidden}.btn{box-shadow:0 4px 0 rgba(6,30,56,.35)}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(1.2deg)}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes floor{from{background-position:0 0}to{background-position:0 60px}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
+.ring:hover{animation-play-state:paused}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.cover{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .cover{transform:scale(1.04)}
+@media print{@page{size:A4;margin:0}body *{visibility:hidden !important}.a4,.a4 *{visibility:visible !important}.a4{position:fixed !important;left:0;top:0;width:210mm !important;height:297mm !important;box-shadow:none !important;border-radius:0 !important;animation:none !important}}
+.tpl{transition:transform .25s,border-color .25s}.tpl:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+
+</head><body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+
+<div style="font-family:Nunito,'Segoe UI',sans-serif;color:#0f1f33;background:#eef4fb;min-height:100vh">
+
+<!-- HEADER -->
+<header style="background:rgba(238,244,251,.92);border-bottom:1px solid #dbe6f2;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)">
+<div style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+<a href="index.html" style="display:flex;align-items:center;gap:12px">
+<svg style="display:block;flex:none" xmlns="http://www.w3.org/2000/svg" width="131" height="52" viewBox="0 0 960 380" role="img" aria-label="Mugalim Market"><defs>
+<radialGradient id="hwy" cx=".32" cy=".28" r=".78"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#d99400"/></radialGradient>
+<linearGradient id="hwbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c86cf"/><stop offset=".55" stop-color="#0f5a96"/><stop offset="1" stop-color="#0b3a63"/></linearGradient>
+<pattern id="hwgrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/></pattern>
+<filter id="hwsh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#04182c" flood-opacity=".3"/></filter>
+</defs><text x="70" y="250" font-family="Fredoka,Nunito,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="220" fill="#0d4f86">mugalım</text><g filter="url(#hwsh)"><circle cx="669" cy="94" r="26" fill="url(#hwy)"/></g><ellipse cx="661" cy="85" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 661 85)"/><g transform="translate(96 124) rotate(-22) scale(.56)" filter="url(#hwsh)"><path d="M-60 26V66Q0 92 60 66V26Z" fill="#0b2a4a"/><path d="M0 -50L136 0L0 50L-136 0Z" fill="#0b2a4a" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/><path d="M0 0L-100 26V92" fill="none" stroke="#ffc93c" stroke-width="8" stroke-linecap="round"/><circle cx="-100" cy="100" r="15" fill="url(#hwy)"/></g><rect x="636" y="284" width="270" height="72" rx="36" fill="#ffc93c"/><text x="771" y="336" text-anchor="middle" font-family="Fredoka,Nunito,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="50" letter-spacing="5" fill="#0f1f33">market</text></svg></a>
+<nav style="display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:700">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><a href="{{n.href}}">{{n.label}}</a></sc-for>
+</nav>
+<div style="flex:1"></div>
+<div style="display:flex;background:#e3edf7;border-radius:12px;padding:4px" role="group" aria-label="Язык">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" style="cursor:pointer;border:0;border-radius:9px;padding:9px 12px;min-height:38px;font:800 13px Nunito,sans-serif;background:{{l.bg}};color:{{l.fg}}">{{l.label}}</button></sc-for>
+</div>
+<a href="cart.html" aria-label="Корзина" style="position:relative;width:44px;height:44px;border-radius:12px;border:1px solid #dbe6f2;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span style="position:absolute;top:-6px;right:-6px;background:#ffc93c;color:#0f1f33;font-size:11px;font-weight:800;border-radius:99px;padding:2px 7px">2</span></a>
+<a href="account.html" class="btn" style="background:#0d4f86;color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;font-size:14px">{{t.login}}</a>
+</div>
+</header>
+
+<!-- HERO 3D -->
+<section onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}" style="background:linear-gradient(135deg,#1c86cf 0%,#0f5a96 45%,#0b3a63 100%);position:relative;overflow:hidden;margin:24px auto 0;max-width:1376px;border-radius:36px">
+<div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px"></div>
+<div aria-hidden="true" style="position:absolute;left:46%;top:60px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffd2cc,#f0605a 45%,#b8322d);box-shadow:0 18px 30px -10px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position:absolute;left:54%;bottom:70px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c8ffe6,#22c08a 45%,#0f7d58);box-shadow:0 22px 36px -12px rgba(0,0,0,.45);animation:float 7s ease-in-out 1s infinite"></div>
+<div aria-hidden="true" style="position:absolute;left:-20%;right:-20%;bottom:-40%;height:80%;transform:perspective(520px) rotateX(62deg);background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:60px 60px;animation:floor 2.4s linear infinite;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%)"></div>
+<div aria-hidden="true" style="position:absolute;right:3%;top:6%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 45%,#d99400);box-shadow:0 30px 50px -16px rgba(0,0,0,.5);animation:float 8s ease-in-out .5s infinite"></div>
+
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:92px 32px 108px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<span class="up" style="align-self:flex-start;border:1px solid rgba(143,208,255,.45);background:rgba(143,208,255,.1);color:#8fd0ff;font-size:13px;font-weight:800;letter-spacing:.08em;padding:8px 14px;border-radius:99px">{{t.badge}}</span>
+<h1 class="up" style="animation-delay:.1s;margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:64px;line-height:1.03;letter-spacing:-.02em;color:#fff">{{t.h1a}} <span style="color:#ffc93c;text-shadow:0 0 40px rgba(255,201,60,.5)">{{t.h1b}}</span></h1>
+<p class="up" style="animation-delay:.2s;margin:0;font-size:19px;line-height:1.6;color:#c9def2;max-width:560px">{{t.lead}}</p>
+<form class="up" onSubmit="{{noop}}" style="animation-delay:.3s;display:flex;background:#fff;border-radius:16px;padding:8px;gap:8px;max-width:620px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 6px rgba(143,208,255,.14)">
+<label for="q" style="position:absolute;left:-9999px">{{t.search}}</label>
+<span style="display:flex;align-items:center;padding-left:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b6b80" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+<input id="q" placeholder="{{t.ph}}" style="flex:1;min-width:0;border:0;outline:none;font:600 16px Nunito,sans-serif;color:#0f1f33;padding:12px 6px">
+<a href="catalog.html" class="btn" style="background:#0d7bc4;color:#fff;font-weight:800;font-size:15px;border-radius:12px;padding:14px 26px">{{t.find}}</a>
+</form>
+<div class="up" style="animation-delay:.4s;display:flex;flex-wrap:wrap;gap:12px">
+<a href="#ai" class="btn" style="background:#ffc93c;color:#0f1f33;font-weight:800;font-size:15px;border-radius:12px;padding:14px 22px;display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>{{t.aiBtn}}</a>
+<a href="#samples" style="color:#fff;font-weight:800;font-size:15px;border:1px solid #2e6da6;border-radius:12px;padding:14px 22px">{{t.sampleBtn}}</a>
+</div>
+</div>
+<div style="flex:1 1 460px;min-width:0;display:flex;justify-content:center;perspective:1200px">
+<div style="position:relative;width:480px;height:520px;transform-style:preserve-3d;transition:transform .3s ease-out;transform:{{scene}}">
+<div aria-hidden="true" style="position:absolute;left:50%;top:430px;width:460px;height:90px;margin-left:-230px;border-radius:50%;background:radial-gradient(ellipse,rgba(4,20,40,.55),transparent 70%);transform:rotateX(70deg) translateZ(-40px)"></div>
+<div class="ring" style="position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;animation:spin 36s linear infinite">
+<sc-for list="{{ring}}" as="d" hint-placeholder-count="8">
+<div style="position:absolute;left:-75px;top:-106px;width:150px;height:212px;transform:rotateY({{d.a}}deg) translateZ(235px);transform-style:preserve-3d;backface-visibility:hidden">
+<img src="{{d.src}}" alt="{{d.alt}}" style="display:block;width:150px;height:212px;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 26px 40px -18px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.9)">
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;right:0;top:470px;transform:translateZ(260px)"><div style="animation:float 5s ease-in-out .4s infinite;background:#8fd0ff;color:#0f1f33;font-weight:800;font-size:13px;padding:10px 14px;border-radius:99px;box-shadow:0 20px 40px -16px rgba(143,208,255,.8)">{{t.pay}} · QR / карта</div></div>
+<div style="position:absolute;left:0;top:470px;transform:translateZ(260px)"><div style="animation:float 6s ease-in-out 1s infinite;background:#fff;color:#0f1f33;font-weight:800;font-size:13px;padding:10px 14px;border-radius:14px;display:flex;gap:8px;align-items:center;box-shadow:0 20px 40px -16px rgba(0,0,0,.6)"><span style="width:10px;height:10px;border-radius:50%;background:#ffc93c"></span>{{t.aiChip}}</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TICKER -->
+<div style="background:#0d4f86;overflow:hidden;padding:18px 0;margin:24px 0 0">
+<div style="display:flex;gap:44px;white-space:nowrap;width:max-content;animation:ticker 45s linear infinite;color:#dfe5f2;font-weight:800;font-size:15px">
+<sc-for list="{{tick}}" as="x" hint-placeholder-count="12"><span style="display:flex;align-items:center;gap:44px">{{x}}<span style="color:#ffc93c">✦</span></span></sc-for>
+</div>
+</div>
+
+<!-- CATEGORIES -->
+<section style="max-width:1280px;margin:0 auto;padding:80px 32px 24px">
+<div style="font-size:13px;font-weight:800;letter-spacing:.16em;color:#0d7bc4;margin-bottom:10px">{{t.catK}}</div>
+<h2 style="margin:0 0 30px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px;letter-spacing:-.01em">{{t.catH}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<a href="catalog.html" class="card" style="background:#fff;border:1px solid #dbe6f2;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;min-height:180px;box-sizing:border-box">
+<span class="ic" style="width:52px;height:52px;border-radius:14px;background:{{c.bg}};color:{{c.fg}};display:flex;align-items:center;justify-content:center;font-family:Nunito,sans-serif;font-weight:900;font-size:20px"><sc-if value="{{c.is_plan}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M7 17h3M14 13h3"/></svg></sc-if><sc-if value="{{c.is_kun}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></sc-if><sc-if value="{{c.is_order}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></sc-if><sc-if value="{{c.is_method}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></sc-if><sc-if value="{{c.is_cert}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></sc-if></span>
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:18px;line-height:1.25">{{c.title}}</span>
+<span style="font-size:14px;color:#4a5b70;line-height:1.5;margin-top:auto">{{c.sub}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- POPULAR -->
+<section style="max-width:1280px;margin:0 auto;padding:64px 32px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px">
+<div><div style="font-size:13px;font-weight:800;letter-spacing:.16em;color:#0d7bc4;margin-bottom:10px">{{t.popK}}</div><h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.popH}}</h2></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{tabs}}" as="b" hint-placeholder-count="3"><button onClick="{{b.pick}}" style="cursor:pointer;border-radius:99px;padding:11px 18px;font:800 14px Nunito,sans-serif;border:1px solid {{b.border}};background:{{b.bg}};color:{{b.fg}}">{{b.label}}</button></sc-for></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<a href="product.html" class="card" style="background:#fff;border:1px solid #dbe6f2;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<div style="height:250px;overflow:hidden;background:{{p.tint}};position:relative">
+<sc-if value="{{p.hasSrc}}" hint-placeholder-val="{{true}}"><img class="cover" src="{{p.src}}" alt="{{p.title}}" style="width:100%;height:100%;object-fit:cover;object-position:top"></sc-if>
+<sc-if value="{{p.drawn}}" hint-placeholder-val="{{false}}">
+<div class="cover" style="position:absolute;left:50%;bottom:0;margin-left:-82px;width:164px;height:214px;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 -10px 30px -12px rgba(21,35,63,.3);padding:16px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center">
+<span style="width:30px;height:30px;border-radius:50%;border:2px solid #0d7bc4"></span>
+<span style="font-size:7px;font-weight:800;color:#4a5b70;line-height:1.3">КЫРГЫЗ РЕСПУБЛИКАСЫ · [МЕКТЕП]</span>
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:13px;color:#0f1f33">{{p.kind}}</span>
+<span style="height:4px;width:90%;background:#e3edf7;border-radius:2px"></span><span style="height:4px;width:75%;background:#e3edf7;border-radius:2px"></span><span style="height:4px;width:85%;background:#e3edf7;border-radius:2px"></span><span style="height:4px;width:60%;background:#e3edf7;border-radius:2px"></span>
+</div>
+</sc-if>
+<span style="position:absolute;top:14px;left:14px;background:#0d4f86;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 10px;border-radius:8px">{{p.badge}}</span>
+</div>
+<div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:800;color:#4a5b70;background:#e3edf7;padding:4px 9px;border-radius:6px">{{p.grade}}</span><span style="font-size:12px;font-weight:800;color:#4a5b70;background:#e3edf7;padding:4px 9px;border-radius:6px">{{p.fmt}}</span></div>
+<div style="font-family:Nunito,sans-serif;font-weight:900;font-size:17px;line-height:1.35">{{p.title}}</div>
+<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:6px"><span style="font-family:Nunito,sans-serif;font-weight:900;font-size:21px">[ЦЕНА] <span style="font-size:13px;color:#5b6b80">{{t.som}}</span></span><span class="btn" style="background:#0d4f86;color:#fff;border-radius:12px;padding:11px 14px;font-weight:800;font-size:13px">{{t.toCart}}</span></div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- NEW + RECOMMENDED -->
+<section style="max-width:1280px;margin:0 auto;padding:8px 32px 64px;display:flex;flex-wrap:wrap;gap:28px">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="background:#22c08a;color:#062b1d;font-weight:900;font-size:12px;padding:5px 10px;border-radius:99px">NEW</span><h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:30px">{{t.newH}}</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"><sc-for list="{{newItems}}" as="m" hint-placeholder-count="4">
+<a href="product.html" class="card" style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;padding:12px;display:flex;gap:14px;align-items:center">
+<sc-if value="{{m.hasSrc}}" hint-placeholder-val="{{true}}"><img src="{{m.src}}" alt="" aria-hidden="true" style="width:64px;height:90px;object-fit:cover;object-position:top;border-radius:8px;flex:none"></sc-if>
+<sc-if value="{{m.drawn}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width:64px;height:90px;border-radius:8px;flex:none;background:{{m.tint}};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#0d4f86;text-align:center;padding:4px;box-sizing:border-box">{{m.kind}}</span></sc-if>
+<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:11px;font-weight:900;letter-spacing:.06em;color:#0d7bc4">{{m.badge}}</span><span style="font-weight:800;font-size:15px;line-height:1.3">{{m.title}}</span><span style="font-weight:900;font-size:16px">[ЦЕНА] <span style="font-size:12px;color:#5b6b80">{{t.som}}</span></span></span>
+</a>
+</sc-for></div>
+</div>
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="background:#ffc93c;color:#0f1f33;font-weight:900;font-size:12px;padding:5px 10px;border-radius:99px">★</span><h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:30px">{{t.recH}}</h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"><sc-for list="{{recItems}}" as="m" hint-placeholder-count="4">
+<a href="product.html" class="card" style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;padding:12px;display:flex;gap:14px;align-items:center">
+<sc-if value="{{m.hasSrc}}" hint-placeholder-val="{{true}}"><img src="{{m.src}}" alt="" aria-hidden="true" style="width:64px;height:90px;object-fit:cover;object-position:top;border-radius:8px;flex:none"></sc-if>
+<sc-if value="{{m.drawn}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width:64px;height:90px;border-radius:8px;flex:none;background:{{m.tint}};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#0d4f86;text-align:center;padding:4px;box-sizing:border-box">{{m.kind}}</span></sc-if>
+<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:11px;font-weight:900;letter-spacing:.06em;color:#0d7bc4">{{m.badge}}</span><span style="font-weight:800;font-size:15px;line-height:1.3">{{m.title}}</span><span style="font-weight:900;font-size:16px">[ЦЕНА] <span style="font-size:12px;color:#5b6b80">{{t.som}}</span></span></span>
+</a>
+</sc-for></div>
+</div>
+</section>
+
+<!-- SPECIAL OFFER -->
+<section style="max-width:1280px;margin:0 auto;padding:0 32px 72px">
+<div style="background:#ffc93c;border-radius:32px;padding:40px 44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;right:-30px;bottom:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c8e8ff,#1c86cf 45%,#0b3a63);animation:float 8s ease-in-out infinite"></div>
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px;color:#0f1f33;position:relative">
+<span style="font-weight:900;font-size:13px;letter-spacing:.14em">{{t.offK}}</span>
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:40px;line-height:1.05">{{t.offH}}</span>
+<span style="font-size:16px;font-weight:700;color:#3d3200">{{t.offP}}</span>
+</div>
+<div style="flex:0 1 auto;display:flex;flex-direction:column;gap:10px;position:relative">
+<span style="background:#fff;border:2px dashed #0f1f33;border-radius:14px;padding:14px 22px;font-weight:900;font-size:22px;letter-spacing:.12em;text-align:center;color:#0f1f33">[ПРОМОКОД]</span>
+<a href="account.html" class="btn" style="background:#0d4f86;color:#fff;border-radius:14px;padding:14px 22px;font-weight:900;text-align:center">{{t.offBtn}}</a>
+</div>
+</div>
+</section>
+
+<!-- AI CONSTRUCTOR -->
+<section id="ai" style="background:#0d4f86;color:#fff">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px">
+<div style="font-size:13px;font-weight:800;letter-spacing:.16em;color:#8fd0ff;margin-bottom:10px">{{t.aiK}}</div>
+<h2 style="margin:0 0 12px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.aiH}}</h2>
+<p style="margin:0 0 34px;font-size:17px;color:#c9def2;max-width:720px;line-height:1.6">{{t.aiP}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:1 1 440px;min-width:0;background:#0b4475;border:1px solid #1d5c92;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#a9c8e6">{{t.step1}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{docTypes}}" as="d" hint-placeholder-count="5"><button onClick="{{d.pick}}" style="cursor:pointer;border-radius:12px;padding:11px 15px;font:800 14px Nunito,sans-serif;border:1px solid {{d.border}};background:{{d.bg}};color:{{d.fg}}">{{d.label}}</button></sc-for></div>
+<sc-if value="{{notPres}}" hint-placeholder-val="{{true}}">
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#a9c8e6">{{tplLabel}}</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<sc-for list="{{tpls}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" class="tpl" aria-pressed="{{p.pressed}}" style="cursor:pointer;border:2px solid {{p.border}};background:#093860;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;font:800 14px Nunito,sans-serif;color:#fff;text-align:left">
+<span aria-hidden="true" style="position:relative;aspect-ratio:210/297;width:100%;background:#fff;border-radius:6px;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;overflow:hidden">
+<span style="position:absolute;inset:4px;border:{{p.frame}}"></span>
+<span style="position:absolute;left:0;top:0;bottom:0;width:{{p.bar}};background:{{p.acc}}"></span>
+<span style="display:flex;justify-content:{{p.hjust}};gap:6px"><span style="height:4px;width:32%;background:{{p.acc}};border-radius:2px"></span><span style="height:4px;width:{{p.hw2}};background:{{p.acc}};border-radius:2px"></span></span>
+<span style="height:6px;width:46%;align-self:{{p.tAlign}};background:{{p.acc}};border-radius:2px;margin:6px 0 4px"></span>
+<sc-if value="{{p.isLines}}" hint-placeholder-val="{{true}}"><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:80%;background:#d5dde8;border-radius:2px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:80%;background:#d5dde8;border-radius:2px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span></sc-if>
+<sc-if value="{{p.isSec}}" hint-placeholder-val="{{false}}"><span style="height:3px;width:34%;background:#5b6b80;border-radius:2px;margin-top:3px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:80%;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:34%;background:#5b6b80;border-radius:2px;margin-top:3px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:80%;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:34%;background:#5b6b80;border-radius:2px;margin-top:3px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span></sc-if>
+<sc-if value="{{p.isTable}}" hint-placeholder-val="{{false}}"><span style="height:3px;width:80%;background:#d5dde8;border-radius:2px"></span><span style="display:grid;grid-template-columns:1fr 3fr 1fr 1fr;gap:0;margin-top:3px"><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span><span style="height:7px;border:1px solid #9fb0c4"></span></span></sc-if>
+<sc-if value="{{p.isStamp}}" hint-placeholder-val="{{false}}"><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="height:3px;width:80%;background:#d5dde8;border-radius:2px"></span><span style="height:3px;background:#d5dde8;border-radius:2px"></span><span style="align-self:flex-end;margin-top:6px;width:30px;height:30px;border-radius:50%;border:1.5px dashed #0d7bc4;font:800 7px Nunito,sans-serif;color:#0d7bc4;display:flex;align-items:center;justify-content:center">М.П.</span></sc-if>
+<span style="margin-top:auto;display:flex;justify-content:space-between"><span style="height:3px;width:30%;background:#9fb0c4"></span><span style="height:3px;width:24%;background:#9fb0c4"></span></span>
+<sc-if value="{{p.isSign}}" hint-placeholder-val="{{false}}"><span style="display:flex;flex-direction:column;gap:3px;margin-top:5px"><span style="height:2px;width:40%;background:#d5dde8"></span><span style="height:2px;width:40%;background:#d5dde8"></span></span></sc-if>
+</span>
+<span>{{p.name}}</span><span style="font-size:12px;color:#a9c8e6;font-weight:700;line-height:1.3">{{p.sub}}</span>
+<span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:6px;border-top:1px solid #1d5c92;font-size:12px;color:#ffc93c">{{p.price}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg></span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{gerbAvail}}" hint-placeholder-val="{{true}}"><button onClick="{{toggleGerb}}" aria-pressed="{{gerbPressed}}" style="cursor:pointer;align-self:flex-start;border:1px solid {{gerbBorder}};background:{{gerbBg}};color:{{gerbFg}};border-radius:99px;padding:9px 14px;font:800 13px Nunito,sans-serif;display:flex;gap:9px;align-items:center"><span style="width:26px;height:14px;border-radius:99px;background:{{gerbTrack}};position:relative;display:inline-block"><span style="position:absolute;top:2px;left:{{gerbKnob}};width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s"></span></span>{{gerbLabel}}</button><span style="font-size:12px;color:#a9c8e6;margin-top:-10px">{{gerbNote}}</span></sc-if>
+<span style="font-size:12px;color:#a9c8e6;margin-top:-8px;line-height:1.5">{{tplNote}}</span>
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#a9c8e6">{{t.step2}}</span>
+<div style="background:#093860;border:1px solid #1d5c92;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:15px">{{spTitle}}</b><span style="font-size:12px;color:#a9c8e6;font-weight:700">{{spNote}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+<sc-for list="{{schoolIcons}}" as="i" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:{{i.bg}};display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 4px 10px -4px {{i.bg}}"><sc-if value="{{i.is_home}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></sc-if><sc-if value="{{i.is_class}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.6c3 .2 5.5 2.3 5.5 5.4"/></svg></sc-if><sc-if value="{{i.is_teacher}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></sc-if><sc-if value="{{i.is_year}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></sc-if><sc-if value="{{i.is_dir}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></sc-if><sc-if value="{{i.is_e1}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></sc-if><sc-if value="{{i.is_e2}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></sc-if><sc-if value="{{i.is_e3}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg></sc-if><sc-if value="{{i.is_e4}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4-4zM3 21l5-5"/></svg></sc-if><sc-if value="{{i.is_e5}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></sc-if></span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:11px;color:#a9c8e6;font-weight:800;letter-spacing:.04em">{{i.label}}</span><b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{i.fg}}">{{i.value}}</b></span></div></sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{docFields}}" as="f" hint-placeholder-count="6">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#c9def2;grid-column:{{f.span}}">{{f.label}}
+<sc-if value="{{f.multi}}" hint-placeholder-val="{{false}}"><textarea rows="3" onInput="{{f.set}}" placeholder="{{f.ph}}" style="border:1px solid #1d5c92;border-radius:12px;padding:12px 13px;font:700 15px Nunito,sans-serif;color:#fff;background:#093860;outline:none;resize:vertical;line-height:1.45">{{f.value}}</textarea></sc-if>
+<sc-if value="{{f.single}}" hint-placeholder-val="{{true}}"><input value="{{f.value}}" onInput="{{f.set}}" placeholder="{{f.ph}}" style="border:1px solid #1d5c92;border-radius:12px;padding:12px 13px;font:700 15px Nunito,sans-serif;color:#fff;background:#093860;outline:none"></sc-if>
+</label>
+</sc-for>
+</div>
+<sc-if value="{{showUpload}}" hint-placeholder-val="{{true}}">
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#a9c8e6">{{t.step3}}</span>
+<label style="position:relative;border:2px dashed #2e6da6;border-radius:16px;padding:20px;display:flex;gap:14px;align-items:center;cursor:pointer;background:#093860">
+<span style="width:46px;height:46px;flex:none;border-radius:12px;background:rgba(255,201,60,.15);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+<span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:15px">{{uploadTitle}}</b><span style="font-size:13px;color:#a9c8e6">{{t.upSub}}</span></span>
+<input type="file" accept=".pdf,.docx" onChange="{{onFile}}" style="position:absolute;width:1px;height:1px;opacity:0">
+</label>
+</sc-if>
+<button onClick="{{generate}}" class="btn" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;border-radius:14px;padding:17px;font:800 16px Nunito,sans-serif;display:flex;gap:10px;justify-content:center;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>{{genLabel}}</button>
+</sc-if>
+<sc-if value="{{isPres}}" hint-placeholder-val="{{false}}">
+<div style="background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.5);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start">
+<span style="flex:none;width:30px;height:30px;border-radius:50%;background:#ffc93c;color:#0f1f33;display:flex;align-items:center;justify-content:center;font-weight:900">+</span>
+<span style="display:flex;flex-direction:column;gap:4px"><b style="font-size:15px">{{t.prAskH}}</b><span style="font-size:14px;color:#c9def2;line-height:1.5">{{t.prAskP}}</span></span>
+</div>
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#a9c8e6">{{t.prStep2}}</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="position:relative;border:2px dashed {{photoBorder}};border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;background:#093860">
+<span style="width:42px;height:42px;border-radius:12px;background:rgba(255,201,60,.15);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
+<b style="font-size:15px">{{t.prPhotos}}</b><span style="font-size:13px;color:#a9c8e6">{{photoNote}}</span>
+<input type="file" accept="image/*" multiple onChange="{{onPhotos}}" style="position:absolute;width:1px;height:1px;opacity:0">
+</label>
+<label style="position:relative;border:2px dashed {{matBorder}};border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;background:#093860">
+<span style="width:42px;height:42px;border-radius:12px;background:rgba(255,201,60,.15);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+<b style="font-size:15px">{{t.prMats}}</b><span style="font-size:13px;color:#a9c8e6">{{matNote}}</span>
+<input type="file" accept=".pdf,.docx,.txt,.pptx" multiple onChange="{{onMats}}" style="position:absolute;width:1px;height:1px;opacity:0">
+</label>
+</div>
+<span style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#a9c8e6">{{t.prStep3}}</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{prFields}}" as="f" hint-placeholder-count="3">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#c9def2;grid-column:{{f.span}}">{{f.label}}<input value="{{f.value}}" onInput="{{f.set}}" placeholder="{{f.ph}}" style="border:1px solid #1d5c92;border-radius:12px;padding:12px 13px;font:700 15px Nunito,sans-serif;color:#fff;background:#093860;outline:none"></label>
+</sc-for>
+</div>
+<sc-if value="{{prWarn}}" hint-placeholder-val="{{false}}"><div class="pop" role="alert" style="background:#f0605a;color:#fff;border-radius:12px;padding:12px 14px;font-weight:800;font-size:14px">{{t.prWarn}}</div></sc-if>
+<button onClick="{{genPres}}" class="btn" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;border-radius:14px;padding:17px;font:800 16px Nunito,sans-serif;display:flex;gap:10px;justify-content:center;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>{{t.prGen}}</button>
+</sc-if>
+</div>
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{notPres}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<span style="font-size:13px;font-weight:800;color:{{pagesColor}}">A4 · 210 × 297 мм · {{pagesNote}}</span>
+<button onClick="{{toggleFit}}" aria-pressed="{{fitPressed}}" style="cursor:pointer;border:1px solid {{fitBorder}};background:{{fitBg}};color:{{fitFg}};border-radius:99px;padding:8px 14px;font:800 13px Nunito,sans-serif;display:flex;gap:8px;align-items:center"><span style="width:26px;height:14px;border-radius:99px;background:{{knobTrack}};position:relative;display:inline-block"><span style="position:absolute;top:2px;left:{{knobLeft}};width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s"></span></span>{{fitLabel}}</button>
+</div>
+<div class="pop a4" style="background:#fff;color:#0f1f33;width:100%;aspect-ratio:210/297;box-sizing:border-box;padding:{{pad}};font-family:{{docFont}};font-size:{{fs}}px;line-height:1.3;position:relative;overflow:hidden;border-radius:4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:flex;flex-direction:column">
+<sc-if value="{{tplFrame}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="position:absolute;inset:14px;border:4px double {{acc}};pointer-events:none"></div></sc-if>
+<sc-if value="{{tplBar}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;width:12px;background:{{acc}}"></div></sc-if>
+<sc-if value="{{generated}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:14px;right:22px;font-family:Nunito,sans-serif;background:#dcebfa;color:#0d7bc4;font-size:11px;font-weight:800;padding:5px 9px;border-radius:8px">{{genBadge}}</span></sc-if>
+<sc-if value="{{hdrTwo}}" hint-placeholder-val="{{true}}"><div style="display:grid;grid-template-columns:1fr 3.6em 1fr;gap:.8em;align-items:center;font-size:.78em;font-weight:700;text-align:center;line-height:1.35;color:{{acc}};padding-bottom:.8em;border-bottom:1.5px solid {{acc}};white-space:pre-line"><span>{{hdrKy}}</span><sc-if value="{{gerbOn}}" hint-placeholder-val="{{false}}"><img src="{{gerbSrc}}" alt="Герб Кыргызской Республики" style="width:3.6em;height:3.6em;display:block"></sc-if><sc-if value="{{gerbOff}}" hint-placeholder-val="{{true}}"><span style="width:3.4em;height:3.4em;border-radius:50%;border:2px solid {{acc}};display:block"></span></sc-if><span>{{hdrRu}}</span><span style="grid-column:1 / -1;font-weight:400;font-size:.92em">{{hdrAddr}}</span></div></sc-if>
+<sc-if value="{{hdrCorner}}" hint-placeholder-val="{{false}}"><div style="width:52%;text-align:center;font-size:.8em;font-weight:700;line-height:1.35;white-space:pre-line"><img src="{{gerbSrc}}" alt="Герб Кыргызской Республики" style="width:3.6em;height:3.6em;display:block;margin:0 auto .4em">{{hdrKy}}<div style="font-weight:400;margin-top:.3em">{{hdrRu}}</div><div style="font-weight:400;font-size:.9em;margin-top:.3em">{{hdrAddr}}</div></div></sc-if>
+<sc-if value="{{hdrOne}}" hint-placeholder-val="{{false}}"><sc-if value="{{gerbOn}}" hint-placeholder-val="{{false}}"><img src="{{gerbSrc}}" alt="Герб Кыргызской Республики" style="width:3.8em;height:3.8em;display:block;margin:0 auto .5em"></sc-if><div style="text-align:center;font-size:.82em;font-weight:700;line-height:1.4;color:{{acc}};letter-spacing:.04em;white-space:pre-line">{{hdrRu}}<br><span style="font-weight:400">{{hdrKy}}</span><div style="font-weight:400;font-size:.9em;margin-top:.3em;border-bottom:1.5px solid {{acc}};padding-bottom:.5em">{{hdrAddr}}</div></div></sc-if>
+<sc-if value="{{isCover}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;font-family:Nunito,'Segoe UI',sans-serif;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff7ec 0%,#ffffff 38%)">
+<div aria-hidden="true" style="position:absolute;left:-10%;top:4%;width:70%;height:7%;background:linear-gradient(90deg,#e8202a,#ffd400);transform:rotate(-24deg);opacity:.9;border-radius:99px"></div>
+<div aria-hidden="true" style="position:absolute;left:5%;top:3%;width:15%;aspect-ratio:3/2;background:#e8202a;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd400 0 38%,#e8202a 40% 46%,#ffd400 48%)"></span></div>
+<div style="position:relative;margin-top:17%;text-align:center;font-weight:900;font-size:1.15em;color:#0b3a63;letter-spacing:.04em">{{coverKicker}}</div>
+<div style="position:relative;text-align:center;font-weight:900;font-size:2.6em;line-height:1.02;margin:.15em 6% 0;background:linear-gradient(180deg,#ff8a00,#e8202a);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase">{{coverSubj}}</div>
+<div style="position:relative;align-self:center;margin-top:.7em;background:#e8572a;color:#fff;font-weight:900;border-radius:99px;padding:.25em 1.1em;font-size:1.05em">{{coverCls}}</div>
+<div style="position:relative;text-align:center;font-weight:800;color:#0b3a63;margin-top:.5em;font-size:.95em">{{coverQtr}}</div>
+<div style="position:relative;display:flex;gap:6%;padding:1.2em 7% 0">
+<div style="flex:1.5;display:flex;flex-direction:column;gap:.75em">
+<sc-for list="{{coverInfo}}" as="i" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:.6em"><span style="flex:none;width:2.4em;height:2.4em;border-radius:50%;background:{{i.bg}};display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)"><sc-if value="{{i.is_home}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></sc-if><sc-if value="{{i.is_class}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.6c3 .2 5.5 2.3 5.5 5.4"/></svg></sc-if><sc-if value="{{i.is_teacher}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></sc-if><sc-if value="{{i.is_year}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></sc-if><sc-if value="{{i.is_dir}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></sc-if><sc-if value="{{i.is_e1}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></sc-if><sc-if value="{{i.is_e2}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></sc-if><sc-if value="{{i.is_e3}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg></sc-if><sc-if value="{{i.is_e4}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4-4zM3 21l5-5"/></svg></sc-if><sc-if value="{{i.is_e5}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></sc-if></span><b style="width:6.4em;font-size:.9em;color:#0f1f33">{{i.label}}</b><span style="flex:1;border:1.5px solid #e8572a;border-radius:.5em;padding:.3em .5em;font-weight:800;font-size:.85em;color:#0b3a63;min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{i.value}}</span></div></sc-for>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:.6em">
+<sc-for list="{{stages}}" as="i" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:.5em"><span style="flex:none;width:2em;height:2em;border-radius:50%;background:{{i.bg}};display:flex;align-items:center;justify-content:center"><sc-if value="{{i.is_home}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></sc-if><sc-if value="{{i.is_class}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.6c3 .2 5.5 2.3 5.5 5.4"/></svg></sc-if><sc-if value="{{i.is_teacher}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></sc-if><sc-if value="{{i.is_year}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></sc-if><sc-if value="{{i.is_dir}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></sc-if><sc-if value="{{i.is_e1}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></sc-if><sc-if value="{{i.is_e2}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></sc-if><sc-if value="{{i.is_e3}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg></sc-if><sc-if value="{{i.is_e4}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4-4zM3 21l5-5"/></svg></sc-if><sc-if value="{{i.is_e5}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></sc-if></span><b style="font-size:.78em;color:#0b3a63;text-transform:uppercase">{{i.label}}</b></div></sc-for>
+</div>
+</div>
+<div style="position:relative;margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding:0 7% 1.3em">
+<div style="display:flex;flex-direction:column;gap:.35em"><sc-for list="{{coverBooks}}" as="b" hint-placeholder-count="5"><span style="display:block;background:{{b.bg}};color:#fff;font-weight:900;font-size:.72em;letter-spacing:.04em;padding:.4em 1em;border-radius:.3em;margin-left:{{b.ml}};width:11em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset -.5em 0 0 rgba(255,255,255,.35),0 .2em 0 rgba(0,0,0,.15)">{{b.t}}</span></sc-for></div>
+<div aria-hidden="true" style="position:relative;width:11em;height:9em"><span style="position:absolute;left:2.5em;top:1.5em;width:6.5em;height:6.5em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 45%,#d99400)"></span><span style="position:absolute;left:0;top:0;width:2.6em;height:2.6em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffd2cc,#f0605a 50%,#b8322d)"></span><span style="position:absolute;left:8.6em;top:.6em;width:1.8em;height:1.8em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c8ffe6,#22c08a 50%,#0f7d58)"></span><span style="position:absolute;left:.6em;top:6.4em;width:1.4em;height:1.4em;border-radius:50%;background:radial-gradient(circle at 32% 28%,#d6ecff,#2f80ed 50%,#0b3a63)"></span></div>
+</div>
+<div style="position:relative;background:linear-gradient(90deg,#e8572a,#ff8a00);color:#fff;text-align:center;padding:.9em 0 1em;font-weight:900;font-size:1.05em">{{coverMotto}}</div>
+</div>
+</sc-if>
+<div style="text-align:center;font-weight:700;font-size:1.4em;letter-spacing:.14em;color:{{titleColor}};margin:1em 0 .5em">{{docTitle}}</div>
+<div style="display:flex;justify-content:space-between;font-size:.92em;margin-bottom:.8em"><span>{{date}}</span><span>{{metaMid}}</span><span>{{numTxt}}</span></div>
+<sc-for list="{{body}}" as="b" hint-placeholder-count="5"><div style="text-align:{{b.al}};font-weight:{{b.w}};text-indent:{{b.ind}};margin:{{b.m}};font-size:{{b.size}};white-space:pre-line">{{b.t}}</div></sc-for>
+<sc-if value="{{hasTable}}" hint-placeholder-val="{{false}}"><div style="display:grid;grid-template-columns:{{tcols}};border-top:1px solid #333;border-left:1px solid #333;font-size:.82em;margin:.6em 0"><sc-for list="{{cells}}" as="c" hint-placeholder-count="8"><span style="border-right:1px solid #333;border-bottom:1px solid #333;padding:.3em .4em;font-weight:{{c.w}};background:{{c.bg}};text-align:{{c.al}}">{{c.t}}</span></sc-for></div></sc-if>
+<sc-for list="{{after}}" as="b" hint-placeholder-count="0"><div style="text-align:{{b.al}};font-weight:{{b.w}};text-indent:{{b.ind}};margin:{{b.m}};font-size:{{b.size}};white-space:pre-line">{{b.t}}</div></sc-for>
+<div style="margin-top:2.6em;display:flex;flex-direction:column;gap:.7em"><sc-for list="{{signs}}" as="g" hint-placeholder-count="1"><div style="display:flex;justify-content:space-between;align-items:flex-end;font-weight:700"><span>{{g.role}}</span><span style="flex:1;border-bottom:1px solid #333;margin:0 1em .25em"></span><span>{{g.name}}</span></div></sc-for><sc-if value="{{hasPost}}" hint-placeholder-val="{{false}}"><div style="font-size:.9em;white-space:pre-line;margin-top:.6em">{{postNote}}</div></sc-if></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onClick="{{printDoc}}" class="btn" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;border-radius:12px;padding:13px 18px;font:900 14px Nunito,sans-serif;display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>{{printLabel}}</button>
+<span class="btn" style="background:#0d7bc4;color:#fff;border-radius:12px;padding:13px 18px;font-weight:800;font-size:14px">DOCX / PDF · [ЦЕНА] {{t.som}}</span>
+<span style="border:1px solid #2e6da6;color:#dfe5f2;border-radius:12px;padding:13px 18px;font-weight:800;font-size:14px">{{t.edit}}</span>
+</div>
+<sc-if value="{{printed}}" hint-placeholder-val="{{false}}"><div role="status" style="background:#093860;border:1px solid #1d5c92;border-radius:12px;padding:12px 14px;font-size:14px;color:#c9def2">{{printNote}}</div></sc-if>
+</sc-if>
+<sc-if value="{{isPres}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div style="grid-column:1 / -1;aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,#1c86cf,#0b3a63);position:relative;overflow:hidden;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-shadow:0 30px 60px -28px rgba(0,0,0,.6)">
+<div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px"></div>
+<div aria-hidden="true" style="position:absolute;right:26px;top:22px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 45%,#d99400);animation:float 6s ease-in-out infinite"></div>
+<sc-if value="{{generated}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:14px;left:14px;background:#dcebfa;color:#0d7bc4;font-size:11px;font-weight:800;padding:5px 9px;border-radius:8px">{{prBadge}}</span></sc-if>
+<span style="position:relative;color:#ffc93c;font-weight:900;font-size:13px;letter-spacing:.1em">{{prMeta}}</span>
+<span style="position:relative;color:#fff;font-weight:900;font-size:30px;line-height:1.1">{{prTitle}}</span>
+</div>
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<div style="aspect-ratio:16/9;background:#fff;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;gap:10px;color:#0f1f33">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px"><b style="font-size:12px">{{s.title}}</b><span style="height:5px;background:#e3edf7;border-radius:3px"></span><span style="height:5px;background:#e3edf7;border-radius:3px;width:80%"></span><span style="height:5px;background:#e3edf7;border-radius:3px;width:65%"></span></div>
+<div style="width:42%;border-radius:8px;background:{{s.bg}};color:{{s.fg}};display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:800;padding:4px">{{s.photo}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn" style="background:#0d7bc4;color:#fff;border-radius:12px;padding:13px 18px;font-weight:800;font-size:14px">PPTX · [ЦЕНА] {{t.som}}</span><span style="border:1px solid #2e6da6;color:#dfe5f2;border-radius:12px;padding:13px 18px;font-weight:800;font-size:14px">{{t.edit}}</span></div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SAMPLES -->
+<section id="samples" style="max-width:1280px;margin:0 auto;padding:80px 32px">
+<div style="font-size:13px;font-weight:800;letter-spacing:.16em;color:#0d7bc4;margin-bottom:10px">{{t.smK}}</div>
+<h2 style="margin:0 0 10px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.smH}}</h2>
+<p style="margin:0 0 24px;color:#4a5b70;font-size:16px;max-width:760px;line-height:1.6">{{t.smP}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px"><sc-for list="{{smTabs}}" as="b" hint-placeholder-count="4"><button onClick="{{b.pick}}" style="cursor:pointer;border-radius:99px;padding:11px 18px;font:800 14px Nunito,sans-serif;border:1px solid {{b.border}};background:{{b.bg}};color:{{b.fg}}">{{b.label}}</button></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#1c86cf,#0b3a63);box-shadow:0 30px 60px -30px rgba(11,58,99,.6)">
+<div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:36px 36px"></div>
+<sc-if value="{{sm.hasCover}}" hint-placeholder-val="{{true}}"><img src="{{sm.cover}}" alt="" aria-hidden="true" style="position:absolute;right:8%;top:10%;height:80%;border-radius:10px;transform:rotate(4deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)"></sc-if><sc-if value="{{sm.noCover}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="position:absolute;right:9%;top:10%;height:80%;aspect-ratio:560/792;background:#fff;border-radius:10px;transform:rotate(4deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 14px;box-sizing:border-box;font-family:'Times New Roman',serif;color:#0f1f33"><span style="width:34px;height:34px;border-radius:50%;border:2px solid #0d4f86"></span><span style="font-size:8px;font-weight:700;text-align:center">КЫРГЫЗ РЕСПУБЛИКАСЫ · [МЕКТЕП]</span><b style="font-size:15px;letter-spacing:.08em">{{sm.kind}}</b><span style="height:4px;width:90%;background:#e3edf7"></span><span style="height:4px;width:80%;background:#e3edf7"></span><span style="height:4px;width:86%;background:#e3edf7"></span><span style="height:4px;width:70%;background:#e3edf7"></span><span style="height:4px;width:84%;background:#e3edf7"></span></div></sc-if>
+<div style="position:absolute;left:32px;bottom:28px;right:45%;display:flex;flex-direction:column;gap:8px;color:#fff">
+<span style="color:#ffc93c;font-weight:900;font-size:13px;letter-spacing:.1em">{{t.video}}</span>
+<span style="font-weight:900;font-size:28px;line-height:1.15">{{sm.name}}</span>
+<span style="font-size:14px;color:#c9def2">{{t.videoSub}}</span>
+</div>
+<button onClick="{{playVideo}}" aria-label="{{t.video}}" class="btn" style="position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;cursor:pointer;background:#ffc93c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,201,60,.25)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0f1f33" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<sc-if value="{{videoMsg}}" hint-placeholder-val="{{false}}"><div class="pop" style="position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#0f1f33;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px">{{t.videoSoon}}</div></sc-if>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<sc-for list="{{smPages}}" as="g" hint-placeholder-count="2">
+<button onClick="{{g.open}}" class="card" style="cursor:pointer;padding:0;border:1px solid #dbe6f2;border-radius:16px;overflow:hidden;background:#fff;text-align:left;font:inherit;color:inherit">
+<sc-if value="{{g.isImg}}" hint-placeholder-val="{{true}}"><img src="{{g.src}}" alt="{{g.alt}}" style="display:block;width:100%;aspect-ratio:560/792;object-fit:cover;object-position:top"></sc-if><sc-if value="{{g.isDrawn}}" hint-placeholder-val="{{false}}"><div style="aspect-ratio:560/792;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 14px;box-sizing:border-box;font-family:'Times New Roman',serif;background:#fff"><span style="width:30px;height:30px;border-radius:50%;border:2px solid #0d4f86"></span><span style="font-size:8px;font-weight:700;text-align:center">КЫРГЫЗ РЕСПУБЛИКАСЫ · [МЕКТЕП]</span><b style="font-size:14px;letter-spacing:.08em">{{g.kind}}</b><span style="font-size:9px">«__» ______ 2026 · № __</span><span style="height:4px;width:90%;background:#e3edf7"></span><span style="height:4px;width:76%;background:#e3edf7"></span><span style="height:4px;width:86%;background:#e3edf7"></span><span style="height:4px;width:66%;background:#e3edf7"></span><span style="height:4px;width:82%;background:#e3edf7"></span><span style="margin-top:auto;font-size:9px;font-weight:700;align-self:stretch;display:flex;justify-content:space-between"><span>Директор</span><span>[ФИО]</span></span></div></sc-if>
+<span style="display:block;padding:9px 11px;font-weight:800;font-size:13px">{{g.alt}}</span>
+</button>
+</sc-for>
+<div style="grid-column:1 / -1;background:#e3edf7;border-radius:14px;padding:12px 14px;font-size:13px;color:#4a5b70;line-height:1.5">{{t.smOnly}}</div>
+</div>
+</div>
+</section>
+
+<sc-if value="{{lightbox}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeLb}}" style="position:fixed;inset:0;z-index:60;background:rgba(16,23,42,.82);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px)">
+<div class="pop" style="position:relative;display:flex;flex-direction:column;gap:12px;align-items:center">
+<div style="position:relative;border-radius:14px;overflow:hidden"><img src="{{lbSrc}}" alt="{{lbAlt}}" style="display:block;max-height:80vh;max-width:90vw"><div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(-30deg);font-family:Nunito,sans-serif;font-weight:900;font-size:40px;letter-spacing:.12em;color:rgba(27,43,79,.18)">MUGALIM · {{t.sample}}</span></div></div>
+<button onClick="{{closeLb}}" style="cursor:pointer;border:0;background:#fff;color:#0f1f33;border-radius:12px;padding:12px 20px;font:800 14px Nunito,sans-serif">{{t.close}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- GAMES (coming soon) -->
+<section id="games" style="max-width:1280px;margin:0 auto;padding:40px 32px 70px">
+<div style="position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(135deg,#5b3fd6,#2a57c9 55%,#0b3a63);color:#fff;padding:44px 40px;display:flex;flex-direction:column;gap:22px">
+<div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:34px 34px"></div>
+<div aria-hidden="true" style="position:absolute;right:46px;top:30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 45%,#d99400);animation:float 6s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position:absolute;right:180px;top:110px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c8ffe6,#22c08a 50%,#0f7d58);animation:float 7s ease-in-out infinite"></div>
+<span style="position:relative;align-self:flex-start;background:#ffc93c;color:#0f1f33;font-weight:900;font-size:12px;letter-spacing:.12em;border-radius:99px;padding:6px 12px">{{gmBadge}}</span>
+<h2 style="position:relative;margin:0;font-weight:900;font-size:40px;max-width:720px;line-height:1.1">{{gmH}}</h2>
+<p style="position:relative;margin:0;font-size:17px;color:#dfe5f2;max-width:680px;line-height:1.6">{{gmP}}</p>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="4"><div class="card" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 28%,{{g.sph}});box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)"></span><b style="font-size:17px">{{g.t}}</b><span style="font-size:14px;color:#dfe5f2;line-height:1.5">{{g.d}}</span></div></sc-for>
+</div>
+<div style="position:relative;display:flex;gap:12px;flex-wrap:wrap"><a href="games.html" target="_blank" class="btn" style="background:#ffc93c;color:#0f1f33;border-radius:14px;padding:14px 20px;font-weight:900;display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>{{gmOpen}}</a><span style="align-self:center;font-size:14px;color:#dfe5f2">{{gmScreen}}</span></div>
+<span style="position:relative;font-size:13px;color:#c9def2">{{gmNote}}</span>
+</div>
+</section>
+
+<!-- ADVANTAGES -->
+<section style="max-width:1280px;margin:0 auto;padding:0 32px 72px">
+<h2 style="margin:0 0 28px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.advH}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<sc-for list="{{adv}}" as="a" hint-placeholder-count="6">
+<div class="card" style="background:#fff;border:1px solid #dbe6f2;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<span class="ic" style="width:48px;height:48px;border-radius:50%;background:{{a.ball}};box-shadow:inset -6px -8px 12px rgba(0,0,0,.18),0 10px 18px -8px rgba(11,58,99,.45)"></span>
+<b style="font-size:18px">{{a.t}}</b><span style="font-size:14px;color:#4a5b70;line-height:1.55">{{a.d}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- SUPPORT -->
+<section id="help" style="max-width:1280px;margin:0 auto;padding:16px 32px 80px">
+<div style="font-size:13px;font-weight:800;letter-spacing:.16em;color:#0d7bc4;margin-bottom:10px">{{t.supK}}</div>
+<h2 style="margin:0 0 10px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.supH}}</h2>
+<p style="margin:0 0 28px;color:#4a5b70;font-size:16px">{{t.supP}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+<div class="card" style="flex:1 1 380px;min-width:0;background:linear-gradient(135deg,#1c86cf,#0b3a63);color:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 45%,#d99400);animation:float 7s ease-in-out infinite"></div>
+<span style="align-self:flex-start;background:#ffc93c;color:#0f1f33;font-weight:900;font-size:13px;padding:6px 12px;border-radius:99px">1 · {{t.s1k}}</span>
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:26px;line-height:1.2;max-width:80%">{{t.s1t}}</span>
+<span style="font-size:15px;color:#c9def2;line-height:1.6">{{t.s1d}}</span>
+<button onClick="{{openChat}}" class="btn" style="margin-top:auto;align-self:flex-start;cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;border-radius:14px;padding:15px 22px;font:900 15px Nunito,sans-serif;display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/></svg>{{t.s1b}}</button>
+</div>
+<div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#0d7bc4" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0d7bc4" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="card" style="flex:1 1 380px;min-width:0;background:#fff;border:1px solid #dbe6f2;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;background:#e3edf7;color:#0d4f86;font-weight:900;font-size:13px;padding:6px 12px;border-radius:99px">2 · {{t.s2k}}</span>
+<span style="font-family:Nunito,sans-serif;font-weight:900;font-size:26px;line-height:1.2">{{t.s2t}}</span>
+<span style="font-size:15px;color:#4a5b70;line-height:1.6">{{t.s2d}}</span>
+<sc-if value="{{showContact}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="display:flex;flex-direction:column;gap:10px;margin-top:auto">
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;background:#1c7fb3;color:#fff;border-radius:14px;padding:14px 18px;font-weight:900">Telegram<span>[@ВАШ_НИК]</span></a>
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;background:#1a7f45;color:#fff;border-radius:14px;padding:14px 18px;font-weight:900">WhatsApp<span>[+996 ___ ___ ___]</span></a>
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;background:#e3edf7;color:#0f1f33;border-radius:14px;padding:14px 18px;font-weight:900">{{t.phone}}<span>[+996 ___ ___ ___]</span></a>
+</div>
+</sc-if>
+<sc-if value="{{hideContact}}" hint-placeholder-val="{{true}}">
+<button onClick="{{reveal}}" class="btn" style="margin-top:auto;align-self:flex-start;cursor:pointer;border:0;background:#0d4f86;color:#fff;border-radius:14px;padding:15px 22px;font:900 15px Nunito,sans-serif">{{t.s2b}}</button>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- HOW -->
+<section style="background:#fff;border-top:1px solid #dbe6f2;border-bottom:1px solid #dbe6f2">
+<div style="max-width:1280px;margin:0 auto;padding:72px 32px">
+<h2 style="margin:0 0 36px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.howH}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:Nunito,sans-serif;font-weight:900;font-size:44px;color:#0d4f86;line-height:1">{{s.n}}</span><span style="font-family:Nunito,sans-serif;font-weight:900;font-size:18px">{{s.title}}</span><span style="font-size:15px;color:#4a5b70;line-height:1.6">{{s.text}}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section style="max-width:1280px;margin:0 auto;padding:72px 32px 0">
+<h2 style="margin:0 0 20px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px">{{t.revH}}</h2>
+<div style="background:#fff;border:2px dashed #dbe6f2;border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><b style="font-size:20px">{{t.revEmpty}}</b><span style="color:#4a5b70;font-size:15px;line-height:1.55">{{t.revP}}</span></div>
+<span style="display:flex;gap:4px;font-size:28px;color:#ffc93c" aria-hidden="true">★★★★★</span>
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="max-width:880px;margin:0 auto;padding:80px 32px">
+<h2 style="margin:0 0 28px;font-family:Nunito,sans-serif;font-weight:900;font-size:42px;text-align:center">{{t.faqH}}</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:16px">
+<button onClick="{{q.toggle}}" style="width:100%;cursor:pointer;background:none;border:0;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 17px Nunito,sans-serif;color:#0f1f33;text-align:left">{{q.q}}<span style="font-size:22px;color:#0d7bc4">{{q.sign}}</span></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{false}}"><div style="padding:0 24px 22px;font-size:15px;line-height:1.65;color:#4a5b70">{{q.a}}</div></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0d4f86;color:#c9def2">
+<div style="max-width:1280px;margin:0 auto;padding:60px 32px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:Nunito,sans-serif;font-weight:900;font-size:22px;color:#fff">mugalım <span style="color:#ffc93c">market</span></span><span style="font-size:14px;line-height:1.6">{{t.foot}}</span><span style="font-size:13px;color:#a9c8e6">{{ftStd}}</span></div>
+<div style="display:flex;flex-direction:column;gap:9px;font-size:14px"><b style="color:#fff">{{ftHowH}}</b><sc-for list="{{ftHow}}" as="h" hint-placeholder-count="5"><span style="display:flex;gap:8px"><b style="color:#ffc93c">{{h.n}}</b><span>{{h.t}}</span></span></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:9px;font-size:14px"><b style="color:#fff">{{ftContH}}</b><sc-for list="{{ftCont}}" as="c" hint-placeholder-count="6"><span><span style="color:#a9c8e6">{{c.k}}:</span> <b style="color:#fff;font-weight:700">{{c.v}}</b></span></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:9px;font-size:14px"><b style="color:#fff">{{t.legal}}</b><sc-for list="{{legal}}" as="l" hint-placeholder-count="5"><a href="#" style="color:#c9def2">{{l}}</a></sc-for><b style="color:#fff;margin-top:8px">{{ftPayH}}</b><span>{{ftPay}}</span></div>
+</div>
+<div style="max-width:1280px;margin:0 auto;padding:20px 32px;border-top:1px solid #1d5c92;font-size:13px;color:#a9c8e6;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between"><span>© 2026 Mugalim Market · ИП [ФИО], ИНН [ИНН]</span><span>{{ftNote}}</span></div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div style="position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="width:360px;max-width:calc(100vw - 48px);background:#fff;border-radius:22px;box-shadow:0 30px 80px -20px rgba(16,23,42,.5);overflow:hidden;display:flex;flex-direction:column">
+<div style="background:#0d4f86;color:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:Nunito,sans-serif;font-size:17px">{{t.chatH}}</b><button onClick="{{toggleChat}}" aria-label="{{t.close}}" style="cursor:pointer;border:0;background:#0b4475;color:#fff;border-radius:10px;width:36px;height:36px;font-size:18px">×</button></div>
+<span style="font-size:13px;color:#c9def2;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#22c08a"></span>{{t.aiSub}}</span>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;height:250px;overflow-y:auto;background:#eef4fb">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="2"><div style="align-self:{{m.side}};max-width:82%;background:{{m.bg}};color:{{m.fg}};padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45">{{m.text}}</div></sc-for>
+<sc-if value="{{showContact}}" hint-placeholder-val="{{false}}"><div class="pop" style="display:flex;gap:8px"><a href="#" style="flex:1;text-align:center;background:#1c7fb3;color:#fff;border-radius:10px;padding:11px;font-weight:800;font-size:13px">Telegram</a><a href="#" style="flex:1;text-align:center;background:#1a7f45;color:#fff;border-radius:10px;padding:11px;font-weight:800;font-size:13px">WhatsApp</a></div></sc-if>
+<sc-if value="{{hideContact}}" hint-placeholder-val="{{true}}"><button onClick="{{reveal}}" style="align-self:center;cursor:pointer;border:1px solid #dbe6f2;background:#fff;color:#0d4f86;border-radius:99px;padding:9px 14px;font:800 13px Nunito,sans-serif">{{t.notSolved}}</button></sc-if>
+</div>
+<form onSubmit="{{send}}" style="display:flex;gap:8px;padding:12px;border-top:1px solid #dbe6f2">
+<label for="chatin" style="position:absolute;left:-9999px">{{t.chatPh}}</label>
+<input id="chatin" value="{{draft}}" onInput="{{onDraft}}" placeholder="{{t.chatPh}}" style="flex:1;min-width:0;border:1px solid #dbe6f2;border-radius:12px;padding:11px 12px;font:600 14px Nunito,sans-serif;outline:none">
+<button type="submit" aria-label="Отправить" style="cursor:pointer;border:0;background:#0d7bc4;border-radius:12px;width:46px;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
+</form>
+</div>
+</sc-if>
+<button onClick="{{toggleChat}}" class="btn" aria-label="{{t.chatH}}" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;border-radius:99px;padding:16px 22px;font:800 15px Nunito,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -14px rgba(255,201,60,.8)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>{{t.chatBtn}}</button>
+</div>
+
+</div>
+</script>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { lang:'ru', tab:'ktp', open:0, rx:-6, ry:0, dt:'buy', f:{ num:'3', date:'02.09.2026' }, tpl:'classic', fit:true, printed:false, gerb:false, file:'', generated:false, lb:-1, chatOpen:false, chatTab:'ai', contact:false, sm:'ktp', video:false, photos:[], mats:[], prWarn:false, pr:{ topic:'', cls:'', n:'12' }, draft:'', msgs:{ ai:[], op:[] } };
+  }
+  renderVals() {
+    const L = this.state.lang, S = this.state;
+    const pick3 = (ru, ky, en) => ({ ru, ky, en })[L];
+    const C = {
+      eng7:'img/ktp_eng7.jpg', math1:'img/ktp_math1.jpg', rus5:'img/ktp_rus5.jpg', geo9:'img/ktp_geo9.jpg',
+      kinf:'img/kun_inf.jpg', keng:'img/kun_eng.jpg', kkyr:'img/kun_kyr.jpg', kbio:'img/kun_bio.jpg'
+    };
+    const T = {
+      ru:{ login:'Войти', badge:'2026–2027 УЧЕБНЫЙ ГОД · ГОТОВО К ЗАГРУЗКЕ', h1a:'Документы для учителя —', h1b:'готовы до звонка', lead:'КТП, поурочные планы, приказы, протоколы, отчёты, методички — на кыргызском и русском. ИИ впишет вашу школу и перепишет документ под неё.', search:'Поиск документов', ph:'КТП, приказ, протокол педсовета…', find:'Найти', aiBtn:'Создать с ИИ', sampleBtn:'Посмотреть примеры', pay:'оплата', aiChip:'ИИ впишет вашу школу', catK:'КАТЕГОРИИ', catH:'Всё для школы — в одном месте', popK:'ПОПУЛЯРНОЕ', popH:'Берут чаще всего', som:'сом', toCart:'В корзину', aiK:'ИИ-КОНСТРУКТОР', aiH:'Приказ за минуту — с данными вашей школы', aiP:'Выберите документ и красивый шаблон, затем впишите данные — у каждого документа свои поля: у приказа основание и пункты, у протокола повестка и решения, у справки ФИО и должность. Лист сразу помещается на A4 — скачайте или распечатайте.', step1:'1 · ТИП ДОКУМЕНТА', step2:'3 · ДАННЫЕ ДОКУМЕНТА', step3:'4 · ДОКУМЕНТ ОТ МИНИСТЕРСТВА (НЕОБЯЗАТЕЛЬНО)', upTitle:'Загрузить приказ или письмо министерства', upSub:'PDF или DOCX · ИИ возьмёт из него основание и пункты', gen:'Сгенерировать с ИИ', regen:'Обновить по данным', genDone:'ИИ · по вашим данным', genFile:'ИИ · по документу министерства', order:'ПРИКАЗ КЫЛАМ:', director:'Директор', edit:'Править текст', smK:'ПРИМЕРЫ И ВИДЕО', smH:'Посмотрите, что вы покупаете', smP:'По одному примеру и видео-обзору на каждый вид документа: КТП, поурочные планы, приказ, протокол, отчёт, презентация. Выберите вид.', video:'ВИДЕО-ОБЗОР', videoSub:'Как устроен документ и как им пользоваться', videoSoon:'Видео появится после загрузки', smOnly:'Это по одному примеру на вид документа — не для каждого товара. Превью конкретного документа — на его странице.', sample:'ПРИМЕР', close:'Закрыть', howH:'Как это работает', faqH:'Частые вопросы', foot:'Цифровые документы для учителей и школ Кыргызстана.', legal:'Покупателям', chatH:'Помощь', chatBtn:'Чат', chatPh:'Напишите вопрос…', ai:'ИИ-помощник', op:'Оператор', supK:'ПОДДЕРЖКА', supH:'Есть вопрос? Сначала спросите ИИ', supP:'ИИ-агент отвечает сразу и днём и ночью. Если он не решит проблему — свяжитесь со мной напрямую.', s1k:'ИИ-АГЕНТ', s1t:'Ответ за секунды, 24/7', s1d:'Подберёт документ, подскажет класс и четверть, поможет с оплатой и скачиванием.', s1b:'Спросить ИИ', s2k:'ЕСЛИ НЕ ПОМОГЛО', s2t:'Напишите нам', s2d:'Если ИИ не решил вопрос — оплата, возврат, особый заказ — мы ответим лично.', s2b:'ИИ не помог — показать контакт', phone:'Телефон', aiSub:'ИИ-агент · отвечает сразу', notSolved:'ИИ не решил вопрос — связаться с нами', handoff:'Понимаю, передаю вас нашей команде. Напишите в Telegram или WhatsApp ниже.', newH:'Новые поступления', recH:'Рекомендуем', offK:'ПОДАРОК ЗА РЕГИСТРАЦИЮ', offH:'Одно КТП — бесплатно', offP:'Зарегистрируйтесь и введите промокод в корзине — любое одно КТП за 0 сом. Скидки и другие промокоды — скоро.', offBtn:'Зарегистрироваться', advH:'Почему Mugalim Market', revH:'Отзывы покупателей', revEmpty:'Отзывов пока нет', revP:'Здесь появятся отзывы учителей после первых покупок. Оставить отзыв можно только на купленный документ — так отзывы остаются честными.', prAskH:'Хотите — добавьте свои фото и материалы', prAskP:'Можно загрузить фотографии, текст урока, конспект или задания — ИИ возьмёт их за основу и доделает остальное. Не обязательно: без них ИИ сделает презентацию сам по теме.', prStep2:'2 · ВАШИ ФОТО И МАТЕРИАЛЫ (НЕОБЯЗАТЕЛЬНО)', prStep3:'3 · О ПРЕЗЕНТАЦИИ', prPhotos:'Фотографии', prPhotosSub:'JPG, PNG · можно несколько', prMats:'Материалы и текст', prMatsSub:'DOCX, PDF, TXT, PPTX', prWarn:'Сначала загрузите хотя бы фото или материалы — без них ИИ не начнёт.', prGen:'Сделать презентацию с ИИ', prDone:'ИИ · по вашим материалам', prSelf:'ИИ · по теме урока' },
+      ky:{ login:'Кирүү', badge:'2026–2027-ОКУУ ЖЫЛЫ · ЖҮКТӨӨГӨ ДАЯР', h1a:'Мугалимдин документтери —', h1b:'коңгуроого чейин даяр', lead:'КТП, күндөлүк пландар, буйруктар, протоколдор, отчёттор, усулдук материалдар — кыргыз жана орус тилдеринде. ИИ мектебиңиздин маалыматын жазып, документти ага ылайыктайт.', search:'Документ издөө', ph:'КТП, буйрук, педкеңеш протоколу…', find:'Издөө', aiBtn:'ИИ менен түзүү', sampleBtn:'Үлгүлөрдү көрүү', pay:'төлөм', aiChip:'ИИ мектебиңизди жазат', catK:'КАТЕГОРИЯЛАР', catH:'Мектепке керектүүнүн баары — бир жерде', popK:'ПОПУЛЯРДУУ', popH:'Эң көп алынгандар', som:'сом', toCart:'Себетке', aiK:'ИИ-КОНСТРУКТОР', aiH:'Буйрук бир мүнөттө — мектебиңиздин маалыматы менен', aiP:'Документти жана кооз үлгүнү тандап, маалыматтарды жазыңыз — ар бир документтин өз талаалары бар: буйрукта негиз жана пункттар, протоколдо күн тартиби жана токтом, маалым катта аты-жөнү жана кызматы. Барак дароо A4кө батат — жүктөп алыңыз же басып чыгарыңыз.', step1:'1 · ДОКУМЕНТТИН ТҮРҮ', step2:'3 · ДОКУМЕНТТИН МААЛЫМАТТАРЫ', step3:'4 · МИНИСТРЛИКТИН ДОКУМЕНТИ (МИЛДЕТТҮҮ ЭМЕС)', upTitle:'Министрликтин буйругун же катын жүктөө', upSub:'PDF же DOCX · ИИ андан негизди жана пункттарды алат', gen:'ИИ менен түзүү', regen:'Маалымат боюнча жаңыртуу', genDone:'ИИ · сиздин маалымат боюнча', genFile:'ИИ · министрликтин документи боюнча', order:'БУЙРУК КЫЛАМ:', director:'Директор', edit:'Текстти оңдоо', smK:'ҮЛГҮЛӨР ЖАНА ВИДЕО', smH:'Эмне сатып алып жатканыңызды көрүңүз', smP:'Ар бир документ түрүнө бирден үлгү жана видео-сереп: КТП, Күндөлүк, буйрук, протокол, отчёт, презентация. Түрүн тандаңыз.', video:'ВИДЕО-СЕРЕП', videoSub:'Документ кандай түзүлгөн жана аны кантип колдонуу керек', videoSoon:'Видео жүктөлгөндөн кийин пайда болот', smOnly:'Бул ар бир түргө бирден үлгү — ар бир товарга эмес. Конкреттүү документтин превьюсу — анын барагында.', sample:'ҮЛГҮ', close:'Жабуу', howH:'Бул кантип иштейт', faqH:'Көп берилүүчү суроолор', foot:'Кыргызстандын мугалимдери жана мектептери үчүн санариптик документтер.', legal:'Сатып алуучуларга', chatH:'Жардам', chatBtn:'Чат', chatPh:'Суроо жазыңыз…', ai:'ИИ-жардамчы', op:'Оператор', supK:'КОЛДОО', supH:'Суроо барбы? Адегенде ИИден сураңыз', supP:'ИИ-агент күнү-түнү дароо жооп берет. Эгер маселени чечпесе — мага түз жазыңыз.', s1k:'ИИ-АГЕНТ', s1t:'Секунданын ичинде жооп, 24/7', s1d:'Документ тандайт, класс менен чейректи айтат, төлөм жана жүктөө боюнча жардам берет.', s1b:'ИИден суроо', s2k:'ЖАРДАМ БЕРБЕСЕ', s2t:'Бизге жазыңыз', s2d:'ИИ чечпесе — төлөм, кайтаруу, атайын буйрутма — өзүбүз жооп беребиз.', s2b:'ИИ жардам бербеди — байланыш', phone:'Телефон', aiSub:'ИИ-агент · дароо жооп берет', notSolved:'ИИ чечкен жок — биз менен байланышуу', handoff:'Түшүндүм, сизди биздин командага өткөрөм. Төмөндөгү Telegram же WhatsApp аркылуу жазыңыз.', newH:'Жаңы келгендер', recH:'Сунуштайбыз', offK:'КАТТАЛГАНЫҢЫЗ ҮЧҮН СОВГА', offH:'Бир КТП — акысыз', offP:'Катталып, промокодду себетке жазыңыз — каалаган бир КТП 0 сом. Арзандатуулар жана башка промокоддор — жакында.', offBtn:'Катталуу', advH:'Эмне үчүн Mugalim Market', revH:'Сатып алуучулардын пикирлери', revEmpty:'Азырынча пикир жок', revP:'Алгачкы сатып алуулардан кийин мугалимдердин пикирлери ушул жерде чыгат. Пикирди сатып алынган документке гана калтырса болот — ошондо пикирлер чынчыл болот.', prAskH:'Кааласаңыз — өз сүрөттөрүңүздү жана материалдарыңызды кошуңуз', prAskP:'Сүрөт, сабактын текстин, конспект же тапшырмаларды жүктөсөңүз болот — ИИ аларды негиз кылып, калганын бүтүрөт. Милдеттүү эмес: аларсыз ИИ темага карап өзү жасайт.', prStep2:'2 · СИЗДИН СҮРӨТТӨР ЖАНА МАТЕРИАЛДАР (МИЛДЕТТҮҮ ЭМЕС)', prStep3:'3 · ПРЕЗЕНТАЦИЯ ЖӨНҮНДӨ', prPhotos:'Сүрөттөр', prPhotosSub:'JPG, PNG · бир нечесин', prMats:'Материалдар жана текст', prMatsSub:'DOCX, PDF, TXT, PPTX', prWarn:'Адегенде жок дегенде сүрөт же материал жүктөңүз — аларсыз ИИ баштабайт.', prGen:'ИИ менен презентация жасоо', prDone:'ИИ · сиздин материалдар боюнча', prSelf:'ИИ · сабактын темасы боюнча' },
+      en:{ login:'Sign in', badge:'2026–2027 SCHOOL YEAR · READY TO DOWNLOAD', h1a:'Teacher documents —', h1b:'ready before the bell', lead:'Yearly plans, daily lesson plans, school orders, minutes, reports, worksheets and portfolios — in Kyrgyz, Russian and English. AI fills in your school and adapts the document to it.', search:'Search documents', ph:'Lesson plan, order, council minutes…', find:'Search', aiBtn:'Create with AI', sampleBtn:'See samples', pay:'payment', aiChip:'AI fills in your school', catK:'CATEGORIES', catH:'Everything a school needs, in one place', popK:'POPULAR', popH:'Most bought', som:'KGS', toCart:'Add to cart', aiK:'AI BUILDER', aiH:'A school order in a minute — with your school’s data', aiP:'Pick a document and a template, then fill in the details — each document has its own fields: an order needs a basis and points, minutes need an agenda and decisions, a certificate needs a name and position. The sheet fits A4 straight away — download or print it.', step1:'1 · DOCUMENT TYPE', step2:'3 · DOCUMENT DETAILS', step3:'4 · MINISTRY DOCUMENT (OPTIONAL)', upTitle:'Upload a ministry order or letter', upSub:'PDF or DOCX · AI takes the basis and points from it', gen:'Generate with AI', regen:'Update from details', genDone:'AI · from your details', genFile:'AI · from the ministry document', order:'I HEREBY ORDER:', director:'Director', edit:'Edit text', smK:'SAMPLES & VIDEO', smH:'See what you are buying', smP:'One sample and video per document type: yearly plan, lesson plan, order, minutes, report, slides. Pick a type.', video:'VIDEO WALKTHROUGH', videoSub:'How the document is built and how to use it', videoSoon:'The video will appear once uploaded', smOnly:'One sample per document type — not for every product. Each product page has its own preview.', sample:'SAMPLE', close:'Close', howH:'How it works', faqH:'FAQ', foot:'Digital documents for teachers and schools of Kyrgyzstan.', legal:'For buyers', chatH:'Help', chatBtn:'Chat', chatPh:'Type your question…', ai:'AI assistant', op:'Operator', supK:'SUPPORT', supH:'A question? Ask the AI first', supP:'The AI agent answers instantly, day and night. If it can’t solve it — contact me directly.', s1k:'AI AGENT', s1t:'Answers in seconds, 24/7', s1d:'Finds a document, suggests the grade and quarter, helps with payment and download.', s1b:'Ask the AI', s2k:'IF IT DIDN’T HELP', s2t:'Message us', s2d:'If the AI didn’t solve it — payment, refund, a custom order — we’ll answer personally.', s2b:'AI didn’t help — show contact', phone:'Phone', aiSub:'AI agent · answers instantly', notSolved:'AI didn’t solve it — contact us', handoff:'Got it, I’m passing you to our team. Message us on Telegram or WhatsApp below.', newH:'New arrivals', recH:'Recommended', offK:'SPECIAL OFFER', offH:'[N]% off lesson-plan bundles', offP:'Enter the promo code in your cart. Valid until [DATE].', offBtn:'See bundles', advH:'Why Mugalim Market', revH:'Customer reviews', revEmpty:'No reviews yet', revP:'Teachers’ reviews will appear here after the first purchases. Only buyers of a document can review it, so reviews stay honest.', prAskH:'If you like — add your own photos and materials', prAskP:'You can upload photos, lesson text, notes or tasks — AI builds on them and finishes the rest. Optional: without them AI makes the slides from the topic.', prStep2:'2 · YOUR PHOTOS & MATERIALS (OPTIONAL)', prStep3:'3 · ABOUT THE PRESENTATION', prPhotos:'Photos', prPhotosSub:'JPG, PNG · several allowed', prMats:'Materials & text', prMatsSub:'DOCX, PDF, TXT, PPTX', prWarn:'Upload at least photos or materials first — AI won’t start without them.', prGen:'Make slides with AI', prDone:'AI · from your materials', prSelf:'AI · from the lesson topic' }
+    };
+    const t = T[L];
+    const tabBtn = (on) => ({ bg: on?'#0d4f86':'#fff', fg: on?'#fff':'#0f1f33', border: on?'#0d4f86':'#dbe6f2' });
+    const prods = {
+      ktp: [
+        { src:C.eng7, badge:'КТП', title:pick3('КТП «Англис тили» 7 класс, 2026–2027','КТП «Англис тили» 7-класс, 2026–2027','English lesson plan, grade 7, 2026–2027'), grade:'7', fmt:'DOCX · PDF' },
+        { src:C.math1, badge:'КТП', title:pick3('КТП «Математика» 1 класс','КТП «Математика» 1-класс','Mathematics lesson plan, grade 1'), grade:'1', fmt:'DOCX · PDF' },
+        { src:C.rus5, badge:'КТП', title:pick3('КТП «Русский язык» 5 класс (Ладыженская)','КТП «Орус тили» 5-класс (Ладыженская)','Russian lesson plan, grade 5'), grade:'5', fmt:'DOCX · PDF' },
+        { src:C.geo9, badge:'КТП', title:pick3('КТП «География» 9 класс','КТП «География» 9-класс','Geography lesson plan, grade 9'), grade:'9', fmt:'DOCX · PDF' }
+      ],
+      kun: [
+        { src:C.kinf, badge:pick3('ПОУРОЧНЫЙ ПЛАН','КҮНДӨЛҮК ПЛАН','LESSON PLAN'), title:pick3('Поурочный план, II четверть — Информатика 5–9','Күндөлүк план, II чейрек — Информатика 5–9','Lesson plans Q2 — Computer science 5–9'), grade:'5–9', fmt:'DOCX' },
+        { src:C.keng, badge:pick3('ПОУРОЧНЫЙ ПЛАН','КҮНДӨЛҮК ПЛАН','LESSON PLAN'), title:pick3('Поурочный план, II четверть — Англис тили 3–9','Күндөлүк план, II чейрек — Англис тили 3–9','Lesson plans Q2 — English 3–9'), grade:'3–9', fmt:'DOCX' },
+        { src:C.kkyr, badge:pick3('ПОУРОЧНЫЙ ПЛАН','КҮНДӨЛҮК ПЛАН','LESSON PLAN'), title:pick3('Поурочный план, II четверть — Кыргыз тили 5–9','Күндөлүк план, II чейрек — Кыргыз тили 5–9','Lesson plans Q2 — Kyrgyz 5–9'), grade:'5–9', fmt:'DOCX' },
+        { src:C.kbio, badge:pick3('ПОУРОЧНЫЙ ПЛАН','КҮНДӨЛҮК ПЛАН','LESSON PLAN'), title:pick3('Поурочный план, II четверть — Биология 9','Күндөлүк план, II чейрек — Биология 9','Lesson plans Q2 — Biology 9'), grade:'9', fmt:'DOCX' }
+      ],
+      adm: [
+        { drawn:true, badge:pick3('ПРИКАЗ','БУЙРУК','ORDER'), kind:pick3('ПРИКАЗ','БУЙРУК','ORDER'), tint:'#dcebfa', title:pick3('Приказ о начале учебного года — шаблон с ИИ','Окуу жылынын башталышы жөнүндө буйрук — ИИ үлгү','School-year start order — AI template'), grade:'Админ', fmt:'DOCX' },
+        { drawn:true, badge:'ПРОТОКОЛ', kind:'ПРОТОКОЛ', tint:'#fff3cf', title:pick3('Протокол педагогического совета','Педагогикалык кеңештин протоколу','Teachers’ council minutes'), grade:'Админ', fmt:'DOCX' },
+        { drawn:true, badge:'ОТЧЁТ', kind:'ОТЧЁТ', tint:'#e3edf7', title:pick3('Отчёт классного руководителя за четверть','Класс жетекчинин чейректик отчёту','Class teacher quarterly report'), grade:'1–11', fmt:'DOCX' }
+      ]
+    };
+    const dts = [['buy',pick3('Приказ','Буйрук','School order')],['pro',pick3('Протокол','Протокол','Minutes')],['otc',pick3('Отчёт','Отчёт','Report')],['work',pick3('Справка с работы','Иштеген жеринен маалым кат','Employment letter')],['study',pick3('Справка с учёбы','Окуган жеринен маалым кат','Study certificate')],['kun',pick3('Поурочный план','Күндөлүк план','Lesson plan')],['ktp','КТП']]; // presentations: phase 2
+    const f = S.f;
+    const setF = (k) => (e) => this.setState({ f: { ...this.state.f, [k]: e.target.value } });
+    // the document itself is official: Kyrgyz when the site is in Kyrgyz, otherwise Russian
+    const D = (ru, ky) => (L === 'ky' ? ky : ru);
+    const g = (k, ph) => ((f[k] || '').trim() || ph);
+    const lines = (k, ph) => { const v = (f[k] || '').split('\n').map(x => x.trim()).filter(Boolean); return v.length ? v : ph; };
+    const school = g('school', D('[НАЗВАНИЕ ШКОЛЫ]', '[МЕКТЕПТИН АТАЛЫШЫ]'));
+    const director = g('director', D('[И. О. Фамилия]', '[А. Ж. Фамилиясы]'));
+    const region = (f.region || '').trim();
+    const year = g('year', '2026–2027');
+    const P = (t, o) => ({ t, al: 'justify', w: 400, ind: '2.5em', m: '0 0 .35em', size: '1em', ...(o || {}) });
+    const H = (t, o) => P(t, { al: 'center', w: 700, ind: '0', m: '.5em 0 .4em', ...(o || {}) });
+    const L0 = (t, o) => P(t, { ind: '0', al: 'left', ...(o || {}) });
+    const num = (arr) => arr.map((x, i) => L0(`${i + 1}. ${x}`, { m: '0 0 .3em' }));
+
+    const label = (ru, ky, en) => pick3(ru, ky, en);
+    const F = {
+      num:      [label('Номер','Номери','Number'), '3'],
+      date:     [label('Дата','Күнү','Date'), '02.09.2026'],
+      city:     [label('Город / село','Шаар / айыл','Town'), D('г. Бишкек','Бишкек ш.')],
+      topic:    [label('Заголовок (о чём)','Аталышы (эмне жөнүндө)','Title'), D('О проведении школьной олимпиады','Мектептик олимпиада өткөрүү жөнүндө'), '1 / -1'],
+      basis:    [label('Основание (письмо, приказ, план)','Негиз (кат, буйрук, план)','Basis'), D('письма РОО от 01.09.2026 № 12','РББнын 01.09.2026-ж. №12 катынын'), '1 / -1'],
+      items:    [label('Пункты приказа — каждый с новой строки','Буйруктун пункттары — ар бири жаңы саптан','Points — one per line'), D('Провести олимпиаду 15–20 октября\nНазначить жюри','Олимпиаданы 15–20-октябрда өткөрүү\nКалыстар тобун дайындоо'), '1 / -1', 1],
+      ctrl:     [label('Контроль возложить на','Көзөмөл кимге жүктөлөт','Supervised by'), D('заместителя директора по УВР','директордун ОТИ боюнча орун басарына'), '1 / -1'],
+      school:   [label('Школа','Мектеп','School'), D('Название школы','Мектептин аталышы')],
+      region:   [label('Район / город','Район / шаар','District'), D('Свердловский район, г. Бишкек','Бишкек ш., Свердлов району')],
+      addr:     [label('Адрес, телефон, e-mail','Дареги, телефону, e-mail','Address, phone'), D('ул. ..., тел. ...','... көч., тел. ...'), '1 / -1'],
+      director: [label('Директор (ФИО)','Директор (аты-жөнү)','Director'), D('А. О. Кадырова','А. О. Кадырова')],
+      meet:     [label('Какое собрание','Кайсы чогулуш','Meeting'), D('педагогического совета','педагогикалык кеңештин'), '1 / -1'],
+      chair:    [label('Председатель','Төрага','Chair'), D('А. О. Кадырова','А. О. Кадырова')],
+      secr:     [label('Секретарь','Катчы','Secretary'), D('А. О. Кадырова','А. О. Кадырова')],
+      present:  [label('Присутствовали / отсутствовали','Катышты / катышкан жок','Present / absent'), D('24 / 2','24 / 2'), '1 / -1'],
+      agenda:   [label('Повестка дня — каждый вопрос с новой строки','Күн тартиби — ар бир маселе жаңы саптан','Agenda — one item per line'), D('Итоги I четверти\nЗадачи на II четверть','I чейректин жыйынтыгы\nII чейрекке милдеттер'), '1 / -1', 1],
+      heard:    [label('Слушали (кто и о чём)','Угулду (ким жана эмне жөнүндө)','Heard'), D('Завуч Фамилия И. О. — об итогах четверти','Окуу бөлүмүнүн башчысы — чейректин жыйынтыгы тууралуу'), '1 / -1', 1],
+      decide:   [label('Постановили — каждое решение с новой строки','Токтом — ар бири жаңы саптан','Decisions — one per line'), D('Информацию принять к сведению\nПровести родительские собрания','Маалымат эске алынсын\nАта-энелер чогулушун өткөрүү'), '1 / -1', 1],
+      period:   [label('Период','Мезгил','Period'), D('I четверть 2026–2027','2026–2027 I чейрек'), '1 / -1'],
+      cls:      [label('Класс','Класс','Grade'), '5А'],
+      teacher:  [label('Учитель (ФИО)','Мугалим (аты-жөнү)','Teacher'), D('А. О. Кадырова','А. О. Кадырова')],
+      total:    [label('Всего учащихся','Бардык окуучулар','Pupils'), '25'],
+      n5:       [label('На «5»','«5» менен','All “5”'), '4'],
+      n45:      [label('На «4» и «5»','«4» жана «5» менен','“4” and “5”'), '11'],
+      n3:       [label('С «3»','«3» менен','With “3”'), '9'],
+      n2:       [label('Неуспевающие','Жетишпегендер','Failing'), '1'],
+      fio:      [label('ФИО сотрудника','Кызматкердин аты-жөнү','Employee'), D('Фамилия Имя Отчество','Фамилиясы Аты Атасынын аты'), '1 / -1'],
+      pos:      [label('Должность','Кызматы','Position'), D('учитель английского языка','англис тили мугалими')],
+      year:     [label('Учебный год','Окуу жылы','School year'), '2026–2027'],
+      purpose:  [label('Куда выдаётся','Кайда берилет','Issued for'), D('по месту требования','талап кылынган жерге'), '1 / -1'],
+      pupil:    [label('ФИО ученика','Окуучунун аты-жөнү','Pupil'), D('Фамилия Имя','Фамилиясы Аты'), '1 / -1'],
+      birth:    [label('Год рождения','Туулган жылы','Born'), '2014'],
+      subj:     [label('Предмет','Предмет','Subject'), D('Английский язык','Англис тили')],
+      qtr:      [label('Четверть','Чейрек','Quarter'), D('II четверть','II чейрек')],
+      hours:    [label('Часов в неделю','Жумасына саат','Hours / week'), '3'],
+      themes:   [label('Темы уроков — каждая с новой строки (ИИ допишет цели и ДЗ)','Сабактын темалары — ар бири жаңы саптан (максатты ИИ жазат)','Lesson topics — one per line'), D('My family\nDaily routine\nPresent Simple','My family\nDaily routine\nPresent Simple'), '1 / -1', 1]
+    };
+    const sets = {
+      buy:   ['num','date','city','topic','basis','items','ctrl','school','region','addr','director'],
+      pro:   ['num','date','city','meet','chair','secr','present','agenda','heard','decide','school','region','addr'],
+      otc:   ['period','cls','teacher','total','n5','n45','n3','n2','school','region','addr','director'],
+      work:  ['num','date','fio','pos','year','purpose','school','region','addr','director'],
+      study: ['num','date','pupil','birth','cls','year','purpose','school','region','addr','director'],
+      kun:   ['subj','cls','qtr','year','teacher','themes','school'],
+      ktp:   ['subj','cls','hours','year','teacher','themes','school','director']
+    };
+    const cur = sets[S.dt] || [];
+    const docFields = cur.map(k => { const [lab, ph, span, multi] = F[k]; return { label: lab, ph, span: span || 'auto', multi: !!multi, single: !multi, value: f[k] || '', set: setF(k) }; });
+
+    // ---- document body by type ----
+    let docTitle = '', metaMid = g('city', D('г. Бишкек', 'Бишкек ш.')), numTxt = '№ ' + g('num', '___'), date = g('date', '«__» ______ 2026'); if (L === 'ky' && /^\d{2}\.\d{2}\.\d{4}$/.test(date)) date += '-ж.';
+    let body = [], after = [], signs = [], head = [], rows = [], tcols = '', hdr = true;
+    const dirSign = [{ role: D('Директор', 'Мектептин директору'), name: director }];
+    if (S.dt === 'buy') {
+      docTitle = D('ПРИКАЗ', 'БУЙРУК');
+      const basis = S.file ? D(`документа «${S.file}»`, `«${S.file}» документунун`) : g('basis', D('[основание]', '[негиз]'));
+      const it = lines('items', [D('[Пункт 1]', '[1-пункт]'), D('[Пункт 2]', '[2-пункт]')]);
+      const ctrl = g('ctrl', D('[заместителя директора]', '[директордун орун басарына]'));
+      body = [H(g('topic', D('[О чём приказ]', '[Буйрук эмне жөнүндө]'))),
+        P(D(`На основании ${basis} и в целях организации учебно-воспитательного процесса в ${year} учебном году,`, `${basis} негизинде жана ${year}-окуу жылында окуу-тарбия процессин уюштуруу максатында,`)),
+        H(D('ПРИКАЗЫВАЮ:', 'БУЙРУК КЫЛАМ:')),
+        ...num([...it, D(`Контроль за исполнением приказа возложить на ${ctrl}.`, `Буйруктун аткарылышын көзөмөлдөө ${ctrl} жүктөлсүн.`)])];
+      signs = dirSign;
+    } else if (S.dt === 'pro') {
+      numTxt = '';
+      docTitle = D(`ПРОТОКОЛ № ${g('num', '__')}`, `№ ${g('num', '__')} ПРОТОКОЛУ`);
+      const chair = g('chair', D('[председатель]', '[төрага]')), secr = g('secr', D('[секретарь]', '[катчы]'));
+      const pr = g('present', '__ / __').split('/').map(x => x.trim());
+      body = [H(D(`заседания ${g('meet', 'педагогического совета')}`, `${g('meet', 'педагогикалык кеңештин')} отурумунун`), { m: '0 0 .6em' }),
+        L0(D(`Председатель: ${chair}`, `Төрага: ${chair}`), { m: '0' }), L0(D(`Секретарь: ${secr}`, `Катчы: ${secr}`), { m: '0' }),
+        L0(D(`Присутствовали: ${pr[0] || '__'}, отсутствовали: ${pr[1] || '__'}`, `Катышты: ${pr[0] || '__'}, катышкан жок: ${pr[1] || '__'}`)),
+        H(D('ПОВЕСТКА ДНЯ', 'КҮН ТАРТИБИ')), ...num(lines('agenda', [D('[вопрос 1]', '[1-маселе]')])),
+        L0(D('СЛУШАЛИ:', 'УГУЛДУ:'), { w: 700, m: '.6em 0 .2em' }), P(g('heard', D('[кто выступил и о чём]', '[ким сүйлөдү жана эмне жөнүндө]'))),
+        L0(D('ПОСТАНОВИЛИ:', 'ТОКТОМ КЫЛАТ:'), { w: 700, m: '.6em 0 .2em' }), ...num(lines('decide', [D('[решение 1]', '[1-токтом]')]))];
+      signs = [{ role: D('Председатель', 'Төрага'), name: chair }, { role: D('Секретарь', 'Катчы'), name: secr }];
+    } else if (S.dt === 'otc') {
+      numTxt = ''; date = '';
+      docTitle = D('ОТЧЁТ', 'ОТЧЁТ');
+      const n = (k, d) => { const v = parseFloat(f[k]); return isNaN(v) ? d : v; };
+      const tot = n('total', 25), a5 = n('n5', 4), a45 = n('n45', 11), a3 = n('n3', 9), a2 = n('n2', 1);
+      const q = tot ? Math.round((a5 + a45) / tot * 1000) / 10 : 0, u = tot ? Math.round((tot - a2) / tot * 1000) / 10 : 0;
+      body = [H(D(`об успеваемости и качестве знаний за ${g('period', 'I четверть')}`, `${g('period', 'I чейрек')} боюнча жетишүү жана билим сапаты тууралуу`)),
+        L0(D(`Класс: ${g('cls', '__')}   Учитель: ${g('teacher', '[ФИО]')}`, `Класс: ${g('cls', '__')}   Мугалим: ${g('teacher', '[аты-жөнү]')}`), { al: 'center' })];
+      head = [D('Класс', 'Класс'), D('Учащихся', 'Окуучу'), '«5»', '«4–5»', '«3»', '«2»', D('Качество', 'Сапат'), D('Успеваемость', 'Жетишүү')];
+      rows = [[g('cls', '__'), tot, a5, a45, a3, a2, q + '%', u + '%']];
+      tcols = '1fr 1.2fr .8fr .8fr .8fr .8fr 1.2fr 1.5fr';
+      after = [P(D(`Качество знаний — ${q}%, успеваемость — ${u}%. Неуспевающих: ${a2}. С одной «3»: учащихся с резервом повышения качества выявит ИИ по вашей таблице оценок.`, `Билим сапаты — ${q}%, жетишүү — ${u}%. Жетишпегендер: ${a2}. Бир гана «3» бар окуучуларды ИИ баалар таблицаңыздан табат.`), { m: '.6em 0 0' }),
+        P(D('Выводы и рекомендации ИИ составит по цифрам выше.', 'Корутунду жана сунуштарды ИИ жогорудагы сандар боюнча жазат.'))];
+      signs = [{ role: D('Учитель', 'Мугалим'), name: g('teacher', '[ФИО]') }, ...dirSign];
+    } else if (S.dt === 'work') {
+      metaMid = '';
+      docTitle = D('СПРАВКА', 'МААЛЫМ КАТ');
+      const fio = g('fio', D('[ФИО сотрудника]', '[кызматкердин аты-жөнү]')), pos = g('pos', D('[должность]', '[кызматы]'));
+      body = [P(D(`Дана ${fio} в том, что он(а) действительно работает в ${school} в должности ${pos} в ${year} учебном году.`, `Ушул маалым кат ${fio} берилет. Ал чындап эле ${year}-окуу жылында «${school}» билим берүү мекемесинде ${pos} болуп иштеп жаткандыгы анык.`), { m: '1.6em 0 .8em', size: '1.08em' }),
+        P(D(`Справка выдана для предъявления ${g('purpose', 'по месту требования')}.`, `Маалым кат ${g('purpose', 'талап кылынган жерге')} көрсөтүү үчүн берилет.`), { size: '1.08em' })];
+      signs = dirSign;
+    } else if (S.dt === 'study') {
+      metaMid = '';
+      docTitle = D('СПРАВКА', 'МААЛЫМ КАТ');
+      const pupil = g('pupil', D('[ФИО ученика]', '[окуучунун аты-жөнү]')), birth = g('birth', '____'), cls = g('cls', '__');
+      body = [P(D(`Дана ${pupil}, ${birth} г. р., в том, что он(а) действительно обучается в ${cls} классе ${school} в ${year} учебном году.`, `Ушул маалым кат ${birth}-жылы туулган ${pupil} берилет. Ал чындап эле ${year}-окуу жылында «${school}» мекемесинин ${cls}-классында окуп жаткандыгы анык.`), { m: '1.6em 0 .8em', size: '1.08em' }),
+        P(D(`Справка выдана для предъявления ${g('purpose', 'по месту требования')}.`, `Маалым кат ${g('purpose', 'талап кылынган жерге')} көрсөтүү үчүн берилет.`), { size: '1.08em' })];
+      signs = dirSign;
+    } else if (S.dt === 'kun' || S.dt === 'ktp') {
+      hdr = false; metaMid = ''; numTxt = ''; date = '';
+      const th = lines('themes', ['My family', 'Daily routine', 'Present Simple', '[...]']);
+      if (S.dt === 'kun') {
+        docTitle = D('ПОУРОЧНЫЙ ПЛАН (5E)', 'КҮНДӨЛҮК ПЛАН (5E)');
+        body = [H(`${g('subj', D('[предмет]', '[предмет]'))} · ${g('cls', '__')} ${D('класс', 'класс')} · ${g('qtr', D('[четверть]', '[чейрек]'))}`, { w: 400 }), L0(`${school}`, { al: 'center', m: '0 0 .4em' })];
+        head = ['№', D('Тема урока', 'Сабактын темасы'), D('Цель', 'Максаты'), D('Д/З', 'Ү/т')];
+        rows = th.map((x, i) => [i + 1, x, D('ИИ сформулирует', 'ИИ жазат'), '—']);
+        tcols = '.4fr 2fr 2fr 1fr';
+        signs = [{ role: D('Учитель', 'Мугалим'), name: g('teacher', '[ФИО]') }];
+      } else {
+        docTitle = D('КАЛЕНДАРНО-ТЕМАТИЧЕСКИЙ ПЛАН', 'КАЛЕНДАРДЫК-ТЕМАТИКАЛЫК ПЛАН');
+        body = [L0(D(`«УТВЕРЖДАЮ»\nДиректор ${school}\n__________ ${director}`, `«БЕКИТЕМ»\n«${school}» директору\n__________ ${director}`), { al: 'right', size: '.9em', m: '0 0 .6em' }),
+          H(`${g('subj', D('[предмет]', '[предмет]'))}, ${g('cls', '__')} ${D('класс', 'класс')} · ${g('hours', '__')} ${D('ч/нед', 'саат/жума')} · ${year}`, { w: 400 })];
+        head = ['№', D('Раздел / тема', 'Бөлүм / тема'), D('Часы', 'Саат'), D('Дата', 'Күнү')];
+        rows = th.map((x, i) => [i + 1, x, 1, '__.__']);
+        tcols = '.4fr 3fr .7fr 1fr';
+        signs = [{ role: D('Учитель', 'Мугалим'), name: g('teacher', '[ФИО]') }];
+      }
+    }
+    // 5E cover for Kundoluk: same look as the user's own covers, school data in the icon rows
+    const isCover = S.dt === 'kun';
+    if (isCover) { docTitle = ''; body = []; after = []; head = []; rows = []; signs = []; hdr = false; }
+    const IC = (k, extra) => ({ is_home:k==='home', is_class:k==='class', is_teacher:k==='teacher', is_year:k==='year', is_dir:k==='dir', is_e1:k==='e1', is_e2:k==='e2', is_e3:k==='e3', is_e4:k==='e4', is_e5:k==='e5', ...extra });
+    const blank = (k) => (f[k] || '').trim();
+    const schoolIcons = [
+      IC('home', { label: pick3('ШКОЛА','МЕКТЕП','SCHOOL'), value: blank('school') || pick3('не указана','көрсөтүлгөн эмес','not set'), bg:'#2f80ed' }),
+      IC('dir', { label: pick3('ДИРЕКТОР','ДИРЕКТОР','PRINCIPAL'), value: blank('director') || '—', bg:'#e5484d' }),
+      IC('teacher', { label: pick3('УЧИТЕЛЬ','МУГАЛИМ','TEACHER'), value: blank('teacher') || '—', bg:'#8b5cf6' }),
+      IC('class', { label: pick3('КЛАСС','КЛАСС','GRADE'), value: blank('cls') || '—', bg:'#22a06b' }),
+      IC('year', { label: pick3('УЧЕБНЫЙ ГОД','ОКУУ ЖЫЛЫ','SCHOOL YEAR'), value: year, bg:'#f59e0b' })
+    ].map(x => ({ ...x, fg: (x.value === '—' || /не указана|көрсөтүлгөн|not set/.test(x.value)) ? '#a9c8e6' : '#fff' }));
+    const coverInfo = [
+      IC('home', { label: D('Школа:','Мектеп:'), value: blank('school'), bg:'#2f80ed' }),
+      IC('class', { label: D('Класс:','Класс:'), value: blank('cls'), bg:'#22a06b' }),
+      IC('teacher', { label: D('Учитель:','Мугалим:'), value: blank('teacher'), bg:'#8b5cf6' }),
+      IC('year', { label: D('Уч. год:','Окуу жылы:'), value: year, bg:'#f59e0b' })
+    ];
+    const stages = [['e1','Вовлечение','Кызыктыруу','#0d7bc4'],['e2','Исследование','Изилдөө','#22a06b'],['e3','Объяснение','Түшүндүрүү','#e5484d'],['e4','Применение','Колдонуу','#f59e0b'],['e5','Оценка','Баалоо','#8b5cf6']].map(([k,ru,ky,bg]) => IC(k, { label: D(ru,ky), bg }));
+    const COVER = { isCover, schoolIcons, coverInfo, stages,
+      spTitle: pick3('Данные вашей школы','Мектебиңиздин маалыматтары','Your school details'),
+      spNote: pick3('Впишутся во все шаблоны и на каждую страницу','Бардык үлгүлөргө жана ар бир баракка жазылат','Go into every template and page'),
+      coverKicker: D('ПОУРОЧНЫЙ ПЛАН · МОДЕЛЬ 5E','КҮНДӨЛҮК ПЛАН · 5E МОДЕЛИ'),
+      coverSubj: g('subj', D('Предмет','Предмет')),
+      coverCls: g('cls', '__') + D(' класс','-КЛАСС'),
+      coverQtr: `${g('qtr', D('II четверть','II чейрек'))} · ${year}` + D(' учебный год','-окуу жылы'),
+      coverBooks: lines('themes', ['My family','Daily routine','Present Simple']).slice(0,5).map((t,i) => ({ t: t.toUpperCase(), bg: ['#0f9d8a','#2f80ed','#f59e0b','#22a06b','#8b5cf6'][i], ml: ['0','1em','.3em','1.4em','.6em'][i] })),
+      coverMotto: D('Знание — крылья будущего!','Билим — келечектин канаты!') };
+    const postNote = (S.dt === 'work' || S.dt === 'study') ? D('М.П.', 'М.О.') : S.dt === 'buy' ? D('С приказом ознакомлены:\n______________ / ________________ / «__» ________ 2026 г.\n______________ / ________________ / «__» ________ 2026 г.', 'Буйрук менен тааныштым:\n______________ / ________________ / «__» ________ 2026-ж.\n______________ / ________________ / «__» ________ 2026-ж.') : '';
+    const cells = head.length ? [...head.map(t => ({ t, w: 700, bg: '#eef2f7', al: 'center' })), ...[].concat(...rows.map(r => r.map((t, i) => ({ t: String(t), w: 400, bg: '#fff', al: i === 1 && r.length === 4 ? 'left' : 'center' }))))] : [];
+
+    // ---- templates ----
+    // standard blank layouts used in KR office work; all in Times New Roman, black, no decorations
+    // each document type has its own set of standard KR blanks
+    const LT = (ru, ky) => pick3(ru, ky, ru);
+    const TPLS = {
+      buy: [
+        ['classic', LT('Приказ · продольный','Буйрук · узатасынан'), LT('Шапка на двух языках, герб по центру, № и дата под шапкой','Эки тилде шапка, герб ортодо, № жана күнү шапкадан төмөн'), 'two', 'lines'],
+        ['center', LT('Приказ · центрированный','Буйрук · ортодо'), LT('Герб сверху, ПРИКАЗ крупно по центру, «ознакомлены» внизу','Герб үстүндө, БУЙРУК ортодо, «тааныштым» ылдыйда'), 'one', 'sign'],
+        ['corner', LT('Выписка из приказа','Буйруктан көчүрмө'), LT('Угловой бланк, отметка «Выписка верна»','Бурчтук бланк, «Көчүрмө туура» белгиси'), 'corner', 'stamp'] ],
+      pro: [
+        ['classic', LT('Протокол педсовета','Педкеңештин протоколу'), LT('Присутствовали, повестка, слушали, постановили','Катышкандар, күн тартиби, угулду, токтом кылынды'), 'two', 'sections'],
+        ['center', LT('Протокол заседания МО','УБнын отурумунун протоколу'), LT('Для методобъединения, кворум и решения','Усулдук бирикме үчүн, кворум жана чечимдер'), 'one', 'sections'],
+        ['corner', LT('Выписка из протокола','Протоколдон көчүрмө'), LT('Один вопрос и решение, подпись секретаря','Бир маселе жана чечим, катчынын колу'), 'corner', 'lines'] ],
+      otc: [
+        ['classic', LT('Отчёт с таблицей','Таблицалуу отчёт'), LT('Показатели по классам и четвертям','Класстар жана чейректер боюнча көрсөткүчтөр'), 'two', 'table'],
+        ['center', LT('Аналитическая справка','Аналитикалык маалым кат'), LT('Цель, выводы, рекомендации','Максат, жыйынтык, сунуштар'), 'one', 'sections'],
+        ['corner', LT('Краткий отчёт','Кыска отчёт'), LT('Одна страница, угловой бланк','Бир барак, бурчтук бланк'), 'corner', 'table'] ],
+      work: [
+        ['corner', LT('Справка · угловой бланк','Маалым кат · бурчтук бланк'), LT('Реквизиты слева, исх. №, М.П.','Реквизиттер солдо, чыгыш №, М.О.'), 'corner', 'stamp'],
+        ['classic', LT('Справка · продольный','Маалым кат · узатасынан'), LT('Шапка на двух языках, печать внизу','Эки тилде шапка, мөөр ылдыйда'), 'two', 'stamp'],
+        ['center', LT('Справка · центрированная','Маалым кат · ортодо'), LT('Герб и название по центру','Герб жана аталышы ортодо'), 'one', 'stamp'] ],
+      study: [
+        ['corner', LT('Справка ученику · угловой','Окуучуга маалым кат · бурчтук'), LT('Для соцзащиты, поликлиники, кружка','Соцкоргоо, оорукана, ийрим үчүн'), 'corner', 'stamp'],
+        ['classic', LT('Справка · продольный','Маалым кат · узатасынан'), LT('Шапка на двух языках, печать внизу','Эки тилде шапка, мөөр ылдыйда'), 'two', 'stamp'],
+        ['center', LT('Справка · центрированная','Маалым кат · ортодо'), LT('Герб и название по центру','Герб жана аталышы ортодо'), 'one', 'stamp'] ],
+      kun: [
+        ['classic', LT('Поурочный план 5E','5E күндөлүк план'), LT('Пять этапов урока таблицей, обложка в комплекте','Сабактын беш этабы таблица менен, мукабасы бар'), 'two', 'table'],
+        ['center', LT('План-конспект','План-конспект'), LT('Цели, ход урока, домашнее задание','Максаттар, сабактын жүрүшү, үй тапшырма'), 'one', 'sections'],
+        ['corner', LT('Краткий план','Кыска план'), LT('Одна страница на урок','Бир сабакка бир барак'), 'corner', 'lines'] ],
+      ktp: [
+        ['classic', LT('КТП на год','Жылдык КТП'), LT('Таблица: № , тема, часы, дата, примечание','Таблица: №, тема, саат, күнү, эскертүү'), 'two', 'table'],
+        ['center', LT('КТП по четвертям','Чейрек боюнча КТП'), LT('Отдельная таблица на каждую четверть','Ар бир чейрекке өзүнчө таблица'), 'one', 'table'],
+        ['corner', LT('КТП с результатами','Натыйжалуу КТП'), LT('Ожидаемые результаты к каждой теме','Ар бир темага күтүлгөн натыйжалар'), 'corner', 'table'] ]
+    };
+    const set = TPLS[S.dt] || TPLS.buy;
+    const curId = set.some(x => x[0] === S.tpl) ? S.tpl : set[0][0];
+    const TPL = Object.fromEntries(set.map(([id, name, sub, lay]) => [id, { name, sub, lay }]));
+    const tp = TPL[curId]; tp.font = "'Times New Roman',Times,serif"; tp.acc = '#000'; tp.title = '#000';
+    const priceTxt = S.dt === 'ktp' ? LT('[ЦЕНА] сом · DOCX + PDF','[БААСЫ] сом · DOCX + PDF') : LT('[ЦЕНА] сом · DOCX, печать в PDF','[БААСЫ] сом · DOCX, PDF басып чыгаруу');
+    const tpls = set.map(([id, name, sub, x, look]) => { const on = curId === id; return { name, sub, price: priceTxt, acc: '#1a1a1a', pressed: on ? 'true' : 'false', border: on ? '#ffc93c' : '#1d5c92', pick: () => this.setState({ tpl: id }), bar: '0', frame: '0', hjust: x === 'two' ? 'space-between' : x === 'one' ? 'center' : 'flex-start', hw2: x === 'two' ? '32%' : '0', tAlign: x === 'corner' ? 'flex-start' : 'center', isLines: look === 'lines' || look === 'sign', isTable: look === 'table', isSec: look === 'sections', isStamp: look === 'stamp', isSign: look === 'sign' }; });
+
+    // ---- fit to one A4 sheet ----
+    const chars = [...body, ...after].reduce((a, b) => a + b.t.length, 0) + cells.length * 14 + (hdr ? 260 : 80) + signs.length * 60;
+    const cap = 1900, base = 13.2; // 14 pt on a 560 px wide A4 preview
+    const over = chars > cap;
+    const fs = S.fit && over ? Math.max(8, Math.round(base * Math.sqrt(cap / chars) * 10) / 10) : base;
+    const pagesNote = !over ? pick3('помещается на 1 лист', '1 баракка батат', 'fits on 1 page') : S.fit ? pick3('уменьшено, чтобы поместилось на 1 лист', '1 баракка батыруу үчүн кичирейтилди', 'scaled to fit 1 page') : pick3('≈ 2 листа — включите «На 1 лист»', '≈ 2 барак — «1 баракка» күйгүзүңүз', '≈ 2 pages — turn on “1 page”');
+
+    const gerbAvail = false;
+    const GERB = { gerbAvail, gerbOn: !!hdr, gerbOff: !hdr, gerbSrc: 'img/gerb.png',
+      toggleGerb: () => this.setState({ gerb: !this.state.gerb }), gerbPressed: S.gerb ? 'true' : 'false',
+      gerbLabel: pick3('Герб КР на бланке','Бланкта КР гербы','State emblem on the blank'),
+      gerbNote: pick3('Только для государственных школ. Частным школам — свой логотип или пустой круг.','Мамлекеттик мектептер үчүн гана. Жеке мектептерге — өз логотиби.','Only for state schools.'),
+      gerbBg: S.gerb ? '#ffc93c' : 'transparent', gerbFg: S.gerb ? '#0f1f33' : '#fff', gerbBorder: S.gerb ? '#ffc93c' : '#2e6da6',
+      gerbTrack: S.gerb ? '#0d4f86' : '#2e6da6', gerbKnob: S.gerb ? '14px' : '2px' };
+    const GAMES = {
+      gmOpen: pick3('Открыть пример игры','Оюндун үлгүсүн ачуу','Open a sample game'),
+      gmScreen: pick3('Игра открывается на новой странице — на весь экран для проектора или монитора.','Оюн жаңы баракта ачылат — проектор же монитор үчүн толук экранда.','Opens on a new page, full screen for the projector.'),
+      gmBadge: pick3('СКОРО','ЖАКЫНДА','COMING SOON'),
+      gmH: pick3('Интерактивные игры для урока','Сабак үчүн интерактивдүү оюндар','Interactive games for lessons'),
+      gmP: pick3('Учитель запускает игру на проекторе, ученики отвечают с телефонов. Игры будут привязаны к темам из КТП и поурочных планов.','Мугалим оюнду проектордо ачат, окуучулар телефондон жооп беришет. Оюндар КТП жана күндөлүк пландын темаларына байланат.','The teacher runs a game on the projector, pupils answer from their phones. Games will follow the topics of your plans.'),
+      gmNote: pick3('Это идеи — какие игры будут, решим позже.','Бул идеялар — кайсы оюндар болорун кийин чечебиз.','These are ideas — the final list comes later.'),
+      games: [
+        [pick3('Викторина','Викторина','Quiz'), pick3('Вопросы по теме урока, таблица лидеров класса.','Сабактын темасы боюнча суроолор, класстын рейтинги.','Questions on the lesson topic, class leaderboard.'), '#fff6cf,#ffc93c 45%,#d99400'],
+        [pick3('Найди пару','Жуптарды тап','Match pairs'), pick3('Слово и перевод, термин и определение.','Сөз жана котормо, термин жана аныктама.','Word and translation, term and meaning.'), '#c8ffe6,#22c08a 50%,#0f7d58'],
+        [pick3('Сөз оюну','Сөз оюну','Word game'), pick3('Собери слово из букв, кроссворд по новой лексике.','Тамгалардан сөз түз, жаңы сөздөр боюнча кроссворд.','Build words, crossword on new vocabulary.'), '#ffd2cc,#f0605a 50%,#b8322d'],
+        [pick3('Колесо удачи','Бактылуу дөңгөлөк','Spin the wheel'), pick3('Случайный ученик или вопрос — для разминки.','Кокус окуучу же суроо — жылытуу үчүн.','Random pupil or question for a warm-up.'), '#d6ecff,#2f80ed 50%,#0b3a63']
+      ].map(([t,d,sph]) => ({ t, d, sph }))
+    };
+    const AI = { ...COVER, ...GERB, ...GAMES, postNote, hasPost: !!postNote,
+      tplNote: pick3('Оформление по правилам делопроизводства КР: A4, поля 30/10/20/20 мм, Times New Roman 14, интервал 1–1,5, абзац 1,25 см, подпись «И. О. Фамилия».','КРдын иш кагаздарын жүргүзүү эрежелери боюнча: A4, талаалар 30/10/20/20 мм, Times New Roman 14, интервал 1–1,5, абзац 1,25 см.','Formatted to KR office-work rules: A4, margins 30/10/20/20 mm, Times New Roman 14.'),
+      docTypes: dts.map(([id, lab]) => { const on = S.dt === id; return { label: lab, pick: () => this.setState({ dt: id }), bg: on ? '#ffc93c' : 'transparent', fg: on ? '#0f1f33' : '#fff', border: on ? '#ffc93c' : '#2e6da6' }; }),
+      tplLabel: pick3('2 · ВЫБЕРИТЕ ШАБЛОН', '2 · ҮЛГҮНҮ ТАНДАҢЫЗ', '2 · PICK A TEMPLATE'),
+      tpls, docFields,
+      showUpload: S.dt === 'buy' || S.dt === 'pro',
+      uploadTitle: S.file ? S.file : t.upTitle,
+      onFile: (e) => { const fl = e.target.files && e.target.files[0]; this.setState({ file: fl ? fl.name : '' }); },
+      generate: () => this.setState({ generated: true }),
+      generated: S.generated, genLabel: S.generated ? t.regen : t.gen, genBadge: S.file ? t.genFile : t.genDone,
+      docTitle, metaMid, numTxt, date, body, after, signs, cells, tcols, hasTable: cells.length > 0,
+      hdrTwo: hdr && tp.lay === 'two', hdrOne: hdr && tp.lay === 'one', hdrCorner: hdr && tp.lay === 'corner', hdrAddr: (f.addr || '').trim() || D('[адрес, телефон, e-mail школы]', '[мектептин дареги, телефону, e-mail]'),
+      hdrKy: `КЫРГЫЗ РЕСПУБЛИКАСЫ\n${region ? region + '\n' : ''}«${school}»\nБИЛИМ БЕРҮҮ МЕКЕМЕСИ`, hdrRu: `КЫРГЫЗСКАЯ РЕСПУБЛИКА\n${region ? region + '\n' : ''}ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ\n«${school}»`,
+      docFont: tp.font, acc: tp.acc, titleColor: tp.title, tplBar: false, tplFrame: false,
+      pad: '9.5% 4.8% 9.5% 14.3%', fs,
+      pagesNote, pagesColor: over && !S.fit ? '#ffc93c' : '#c9def2',
+      toggleFit: () => this.setState({ fit: !this.state.fit }), fitPressed: S.fit ? 'true' : 'false',
+      fitLabel: pick3('На 1 лист A4', '1 барак A4', 'Fit to 1 A4 page'),
+      fitBg: S.fit ? '#ffc93c' : 'transparent', fitFg: S.fit ? '#0f1f33' : '#fff', fitBorder: S.fit ? '#ffc93c' : '#2e6da6',
+      knobTrack: S.fit ? '#0d4f86' : '#2e6da6', knobLeft: S.fit ? '14px' : '2px',
+      printDoc: () => { this.setState({ printed: true }); try { window.print(); } catch (e) {} },
+      printLabel: pick3('Распечатать (A4)', 'Басып чыгаруу (A4)', 'Print (A4)'),
+      printed: S.printed,
+      printNote: pick3('Печатается только лист: A4, книжная, поля уже внутри шаблона, масштаб 100%. В демо печать открывает окно браузера; на сайте будет готовый PDF.', 'Барак гана басылат: A4, тик, талаалар үлгүдө, масштаб 100%. Демодо браузердин терезеси ачылат; сайтта даяр PDF болот.', 'Only the sheet prints: A4, portrait, margins built in, 100% scale. On the live site this will be a ready PDF.')
+    };
+
+    const sendMsg = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const txt = this.state.draft.trim(); if (!txt) return;
+      const tab = this.state.chatTab, m = { ...this.state.msgs };
+      const reply = tab === 'ai' ? pick3('Это демо-версия. После запуска здесь ответит ИИ: подберёт документ, подскажет класс и четверть.','Бул демо-версия. Ишке киргенден кийин бул жерде ИИ жооп берет.','This is a demo. After launch, AI will answer here.') : pick3('Оператор ответит в рабочее время. Быстрее — в Telegram или WhatsApp.','Оператор иш убактысында жооп берет. Тезирээк — Telegram же WhatsApp аркылуу.','An operator replies during working hours. Faster via Telegram or WhatsApp.');
+      m[tab] = [...m[tab], { me:true, text:txt }, { me:false, text:reply }];
+      this.setState({ msgs:m, draft:'' });
+    };
+    const greet = S.chatTab === 'ai' ? pick3('Салам! Я ИИ-помощник. Помогу найти документ или составить приказ.','Салам! Мен ИИ-жардамчымын. Документ табууга же буйрук түзүүгө жардам берем.','Hi! I’m the AI assistant. I can find a document or draft an order.') : pick3('Здравствуйте! Оператор на связи: оплата, заказы, возвраты.','Саламатсызбы! Оператор байланышта: төлөм, буйрутмалар, кайтаруу.','Hello! An operator can help with payment, orders and refunds.');
+    const P2='img/eng7_p2.jpg', P3='img/eng7_p3.jpg';
+    const subj = [
+      { id:'ktp', name:'КТП', cover:C.eng7, pages:[[C.eng7,pick3('КТП · обложка','КТП · мукаба','Plan · cover')],[P2,pick3('КТП · стр. 2','КТП · 2-барак','Plan · p.2')],[P3,pick3('КТП · стр. 3','КТП · 3-барак','Plan · p.3')]] },
+      { id:'kun', name:pick3('Поурочный план','Күндөлүк план','Lesson plan'), cover:C.keng, pages:[[C.keng,pick3('Поурочный план · английский','Күндөлүк план · Англис тили','Lesson plan · English')],[C.kinf,pick3('Поурочный план · информатика','Күндөлүк план · Информатика','Lesson plan · Computer science')]] },
+      { id:'buy', name:pick3('Приказ','Буйрук','School order'), cover:'', kind:pick3('ПРИКАЗ','БУЙРУК','ORDER'), pages:[['',pick3('Приказ · пример','Буйрук · үлгү','Order · sample'),pick3('ПРИКАЗ','БУЙРУК','ORDER')]] },
+      { id:'pro', name:pick3('Протокол','Протокол','Minutes'), cover:'', kind:'ПРОТОКОЛ', pages:[['',pick3('Протокол педсовета','Педкеңеш протоколу','Council minutes'),'ПРОТОКОЛ']] },
+      { id:'otc', name:pick3('Отчёт','Отчёт','Report'), cover:'', kind:'ОТЧЁТ', pages:[['',pick3('Отчёт кл. руководителя','Класс жетекчинин отчёту','Class teacher report'),'ОТЧЁТ']] },
+      { id:'prs', name:pick3('Презентация','Презентация','Slides'), cover:'', kind:'СЛАЙДЫ', pages:[['',pick3('Презентация · титул','Презентация · титул','Slides · title'),'СЛАЙДЫ']] }
+    ];
+    const sm0 = subj.find(x=>x.id===S.sm) || subj[0]; const sm = { ...sm0, hasCover:!!sm0.cover, noCover:!sm0.cover, kind:sm0.kind||'' };
+    const sampleList = sm.pages;
+    const faqs = [
+      [pick3('Как я получу документ после оплаты?','Төлөгөндөн кийин документти кантип алам?','How do I get the document after paying?'), pick3('После подтверждения оплаты он появится в кабинете в «Моих документах».','Төлөм ырасталгандан кийин ал кабинеттеги «Менин документтерим» бөлүмүндө пайда болот.','Once payment is confirmed it appears in “My documents” in your account.')],
+      [pick3('Можно ли загрузить приказ министерства?','Министрликтин буйругун жүктөсө болобу?','Can I upload a ministry order?'), pick3('Да. ИИ возьмёт из него основание и пункты и перепишет приказ с данными вашей школы. Перед скачиванием текст можно поправить.','Ооба. ИИ андан негизди жана пункттарды алып, буйрукту мектебиңиздин маалыматы менен жазат. Жүктөөдөн мурун текстти оңдосоңуз болот.','Yes. AI takes the basis and points from it and rewrites the order with your school’s data. You can edit the text before downloading.')],
+      [pick3('На каких языках документы?','Документтер кайсы тилдерде?','Which languages?'), pick3('Кыргызский и русский.','Кыргыз жана орус.','Kyrgyz and Russian.')],
+      [pick3('Как оплатить?','Кантип төлөйм?','How do I pay?'), pick3('Онлайн в корзине: QR-код через приложение банка или банковская карта. После оплаты документ откроется в личном кабинете.','Себетте онлайн: банк тиркемеси аркылуу QR-код же банк картасы. Төлөгөндөн кийин документ жеке кабинетте ачылат.','Online in the cart: QR code from your bank app or a bank card.')]
+    ];
+    return {
+      t, noop:(e)=>e&&e.preventDefault&&e.preventDefault(),
+      langs: [['ky','КЫР'],['ru','РУС']].map(([id,label]) => ({ label, pick:()=>this.setState({ lang:id }), bg: L===id?'#0d4f86':'transparent', fg: L===id?'#fff':'#4a5b70' })),
+      nav: [[pick3('Каталог','Каталог','Catalog'),'catalog.html'],['КТП','catalog.html'],[pick3('Поурочный план','Күндөлүк план','Lesson plan'),'catalog.html'],[pick3('ИИ-конструктор','ИИ-конструктор','AI builder'),'#ai'],[pick3('Примеры','Үлгүлөр','Samples'),'#samples'],[pick3('Игры','Оюндар','Games'),'#games'],[pick3('Помощь','Жардам','Help'),'#help']].map(([label,href])=>({label,href})),
+      scene:`rotateX(${S.rx}deg) rotateY(${S.ry}deg)`,
+      tilt:(e)=>{ const r=e.currentTarget.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; this.setState({ rx:-6-y*14, ry:x*24 }); },
+      untilt:()=>this.setState({ rx:-6, ry:0 }),
+      ring: [[C.eng7,'КТП Англис тили 7'],[C.kinf,pick3('Поурочный план — информатика','Күндөлүк план — Информатика','Lesson plan — Computer science')],[C.math1,'КТП Математика 1'],[C.keng,pick3('Поурочный план — английский','Күндөлүк план — Англис тили','Lesson plan — English')],[C.rus5,'КТП Русский язык 5'],[C.kkyr,pick3('Поурочный план — кыргызский','Күндөлүк план — Кыргыз тили','Lesson plan — Kyrgyz')],[C.geo9,'КТП География 9'],[C.kbio,pick3('Поурочный план — биология','Күндөлүк план — Биология','Lesson plan — Biology')]].map(([src,alt],i)=>({ src, alt, a:i*45 })),
+      tick: ((l)=>l.concat(l))([pick3('КТП','КТП','Lesson plans'),pick3('Поурочные планы','Сабак пландары','Daily plans'),pick3('Поурочный план','Күндөлүк план','Lesson plan'),pick3('Приказ','Буйрук','School orders'),pick3('Протоколы педсовета','Педкеңеш протоколдору','Council minutes'),pick3('Отчёты','Отчёттор','Reports'),pick3('Должностные инструкции','Кызматтык нускамалар','Job descriptions'),pick3('Графики дежурств','Кезекчилик графиги','Duty rosters'),pick3('Рабочие листы','Иш барактары','Worksheets'),pick3('Тесты','Тесттер','Tests'),pick3('Презентации','Презентациялар','Slides')]),
+      cats: [
+        { mark:'', is_plan:true, bg:'#dcebfa', fg:'#0d7bc4', title:pick3('Учебное планирование','Окуу пландаштыруу','Planning'), sub:pick3('КТП, поурочные, годовые планы','КТП, сабак, жылдык пландар','Lesson, yearly plans') },
+        { mark:'', is_kun:true, bg:'#fff3cf', fg:'#8a6100', title:pick3('Поурочный план','Күндөлүк план','Lesson plan'), sub:pick3('Темы, цели, ДЗ по четвертям','Темалар, максаттар, үй тапшырмалары','Topics, goals, homework') },
+        { mark:'', is_order:true, bg:'#dfe5f2', fg:'#0d4f86', title:pick3('Приказ и отчёты','Буйрук жана отчёттор','Orders & reports'), sub:pick3('Приказы, протоколы, инструкции','Буйруктар, протоколдор, нускамалар','Orders, minutes, instructions') },
+        { mark:'', is_method:true, bg:'#e3edf7', fg:'#4a5b70', title:pick3('Методические материалы','Усулдук материалдар','Teaching materials'), sub:pick3('Рабочие листы, тесты','Иш барактары, тесттер','Worksheets, tests') },
+        { mark:'', is_cert:true, bg:'#dcebfa', fg:'#0d7bc4', title:pick3('Справки и другое','Маалым каттар ж.б.','Certificates & more'), sub:pick3('Справки, папка классного руководителя','Маалым каттар, класс жетекчинин папкасы','Certificates, class teacher folder') }
+      ],
+      tabs: [['ktp','КТП'],['kun',pick3('Поурочный план','Күндөлүк план','Lesson plan')],['adm',pick3('Приказ и др.','Буйрук ж.б.','Orders & more')]].map(([id,label])=>({ label, pick:()=>this.setState({ tab:id }), ...tabBtn(S.tab===id) })),
+      products: prods[S.tab].map(p=>({ ...p, src:p.src||'', hasSrc:!!p.src, drawn:!!p.drawn, kind:p.kind||'', tint:p.tint||'#e3edf7' })),
+      docTypes: dts.map(([id,label])=>{ const on=S.dt===id; return { label, pick:()=>this.setState({ dt:id }), bg:on?'#ffc93c':'transparent', fg:on?'#0f1f33':'#fff', border:on?'#ffc93c':'#2e6da6' }; }),
+      ...AI,
+      sm, smPages: sampleList.map(([src,alt,kind],i)=>({ src, alt, kind:kind||'', isImg:!!src, isDrawn:!src, open:()=>{ if(src) this.setState({ lb:i }); } })),
+      smTabs: subj.map(x=>({ label:x.name, pick:()=>this.setState({ sm:x.id, lb:-1, video:false }), ...tabBtn(sm.id===x.id) })),
+      playVideo:()=>this.setState({ video:true }), videoMsg:S.video,
+      lightbox: S.lb>=0, lbSrc: S.lb>=0?sampleList[S.lb][0]:'', lbAlt: S.lb>=0?sampleList[S.lb][1]:'', closeLb:()=>this.setState({ lb:-1 }),
+      steps: [
+        { n:'01', title:pick3('Выберите документ','Документти тандаңыз','Choose'), text:pick3('Каталог с фильтрами: класс 1–11, предмет, язык, четверть. Или создайте свой в ИИ-конструкторе.','Чыпкалары бар каталог: 1–11-класс, предмет, тил, чейрек. Же ИИ-конструктордо түзүңүз.','Catalog filters or the AI builder.') },
+        { n:'02', title:pick3('Нажмите «Подробнее»','«Кененирээк» басыңыз','Open details'), text:pick3('Что внутри, объём, формат, цена и страницы-примеры с водяным знаком.','Ичинде эмне бар, көлөмү, форматы, баасы жана суу белгиси бар үлгү барактар.','Contents, size, format, price and sample pages.') },
+        { n:'03', title:pick3('Укажите данные школы','Мектептин маалыматын жазыңыз','Add your school'), text:pick3('Один раз в кабинете: школа, директор, учитель, класс. Они впишутся во все документы.','Кабинетте бир жолу: мектеп, директор, мугалим, класс. Бардык документтерге жазылат.','Once in your account — used in every document.') },
+        { n:'04', title:pick3('Оплатите онлайн','Онлайн төлөңүз','Pay online'), text:pick3('QR-код через приложение банка или банковская карта. Первое КТП — бесплатно по промокоду.','Банк тиркемеси аркылуу QR-код же банк картасы. Биринчи КТП — промокод менен акысыз.','QR or card. First yearly plan free with a code.') },
+        { n:'05', title:pick3('Скачайте и распечатайте','Жүктөп, басып чыгарыңыз','Download and print'), text:pick3('DOCX для правки и PDF для печати на A4. Документы хранятся в кабинете, скачать можно снова.','Оңдоо үчүн DOCX, A4кө басуу үчүн PDF. Документтер кабинетте сакталат, кайра жүктөсө болот.','DOCX to edit, PDF to print. Kept in your account.') }
+      ],
+      faq: faqs.map(([q,a],i)=>({ q, a, open:S.open===i, sign:S.open===i?'−':'+', toggle:()=>this.setState({ open:S.open===i?-1:i }) })),
+      ftStd: pick3('Документы по госстандарту КР и Базисному учебному плану 2026–2027.','Документтер КРдын мамлекеттик стандартына жана 2026–2027 Базистик окуу планына ылайык.','Aligned with KR state standards.'),
+      ftHowH: pick3('Как это работает','Кантип иштейт','How it works'),
+      ftHow: [pick3('Выберите документ или создайте в ИИ-конструкторе','Документ тандаңыз же ИИ менен түзүңүз','Choose or create'),pick3('Посмотрите «Подробнее» и примеры','«Кененирээк» жана үлгүлөрдү көрүңүз','See details'),pick3('Оплатите онлайн: QR или карта','Онлайн төлөңүз: QR же карта','Pay online'),pick3('Скачайте DOCX и PDF в кабинете','Кабинеттен DOCX жана PDF жүктөңүз','Download'),pick3('Вопрос? Чат с ИИ, затем с нами','Суроо барбы? ИИ чат, андан кийин биз','Questions? Chat')].map((t,i)=>({ n: String(i+1), t })),
+      ftContH: pick3('Контакты','Байланыш','Contacts'),
+      ftCont: [['Telegram','[@ВАШ_НИК]'],['WhatsApp','[+996 ___ ___ ___]'],[pick3('Телефон','Телефон','Phone'),'[+996 ___ ___ ___]'],['E-mail','[EMAIL]'],[pick3('Адрес','Дарек','Address'),pick3('[город, адрес]','[шаар, дарек]','[city, address]')],[pick3('Время работы','Иш убактысы','Hours'),pick3('[Пн–Пт, 9:00–18:00]','[Дш–Жм, 9:00–18:00]','[Mon–Fri]')]].map(([k,v])=>({ k, v })),
+      ftPayH: pick3('Оплата','Төлөм','Payment'),
+      ftPay: pick3('QR через приложение банка, банковская карта. В сомах.','Банк тиркемеси аркылуу QR, банк картасы. Сом менен.','QR or bank card, in KGS.'),
+      ftNote: pick3('Сначала отвечает ИИ-помощник, затем наша команда.','Адегенде ИИ-жардамчы, андан кийин биздин команда жооп берет.','AI assistant first, then our team.'),
+      legal: [pick3('Пользовательское соглашение','Колдонуучу келишими','Terms of use'),pick3('Политика конфиденциальности','Купуялык саясаты','Privacy policy'),pick3('Правила покупки и возврата','Сатып алуу жана кайтаруу эрежелери','Purchase & refund rules'),pick3('Условия использования цифровых материалов','Санариптик материалдарды колдонуу шарттары','Digital materials terms'),pick3('Реквизиты продавца','Сатуучунун реквизиттери','Seller details')],
+      chatOpen:S.chatOpen, toggleChat:()=>this.setState({ chatOpen:!this.state.chatOpen }),
+      chatTabs: [['ai',t.ai],['op',t.op]].map(([id,label])=>({ label, pick:()=>this.setState({ chatTab:id }), bg:S.chatTab===id?'#ffc93c':'transparent', fg:S.chatTab===id?'#0f1f33':'#fff' })),
+      isPres: S.dt==='pres', notPres: S.dt!=='pres',
+      onPhotos:(e)=>this.setState({ photos:[...(e.target.files||[])].map(x=>x.name), prWarn:false }),
+      onMats:(e)=>this.setState({ mats:[...(e.target.files||[])].map(x=>x.name), prWarn:false }),
+      photoNote: S.photos.length ? pick3(`Загружено фото: ${S.photos.length}`,`Сүрөт жүктөлдү: ${S.photos.length}`,`Photos uploaded: ${S.photos.length}`) : t.prPhotosSub,
+      matNote: S.mats.length ? S.mats.join(', ') : t.prMatsSub,
+      photoBorder: S.photos.length ? '#22c08a' : '#2e6da6',
+      matBorder: S.mats.length ? '#22c08a' : '#2e6da6',
+      prWarn: S.prWarn,
+      genPres:()=>this.setState({ prWarn:false, generated:true }),
+      prBadge: (S.photos.length||S.mats.length) ? t.prDone : t.prSelf,
+      prFields: [
+        { label:pick3('Тема урока','Сабактын темасы','Lesson topic'), k:'topic', ph:pick3('Логические операции','Логикалык операциялар','Logic operations'), span:'1 / -1' },
+        { label:pick3('Предмет и класс','Предмет жана класс','Subject & grade'), k:'cls', ph:pick3('Информатика, 8 класс','Информатика, 8-класс','Computer science, grade 8'), span:'auto' },
+        { label:pick3('Слайдов','Слайддар','Slides'), k:'n', ph:'12', span:'auto' }
+      ].map(x=>({ ...x, value:S.pr[x.k], set:(e)=>this.setState({ pr:{ ...this.state.pr, [x.k]:e.target.value } }) })),
+      prTitle: S.pr.topic || pick3('[Тема урока]','[Сабактын темасы]','[Lesson topic]'),
+      prMeta: (S.pr.cls || pick3('Предмет · класс','Предмет · класс','Subject · grade')) + ' · ' + (S.pr.n || '12') + pick3(' слайдов',' слайд',' slides'),
+      slides: [pick3('Цель урока','Сабактын максаты','Lesson goal'),pick3('Новые термины','Жаңы терминдер','New terms'),pick3('Объяснение','Түшүндүрмө','Explanation'),pick3('Практика','Практика','Practice')].map((title,i)=>{ const has=i<S.photos.length; return { title, photo: has ? S.photos[i] : pick3('ваше фото','сиздин сүрөт','your photo'), bg: has?'#dcebfa':'#e3edf7', fg: has?'#0d4f86':'#5b6b80' }; }),
+      newItems: [...prods.kun.slice(0,2), prods.adm[0], prods.ktp[3]].map(p=>({ ...p, src:p.src||'', hasSrc:!!p.src, drawn:!!p.drawn, kind:p.kind||'', tint:p.tint||'#e3edf7' })),
+      recItems: [prods.ktp[0], prods.ktp[1], prods.adm[1], prods.kun[2]].map(p=>({ ...p, src:p.src||'', hasSrc:!!p.src, drawn:!!p.drawn, kind:p.kind||'', tint:p.tint||'#e3edf7' })),
+      adv: [
+        [pick3('Защищённые файлы','Корголгон файлдар','Protected files'),pick3('Оригиналы в закрытом хранилище, скачивание — только после оплаты, по временной ссылке.','Түп нускалар жабык сактагычта, жүктөө — төлөмдөн кийин гана, убактылуу шилтеме менен.','Originals in private storage; download only after payment, via a temporary link.'),'radial-gradient(circle at 32% 28%,#c8e8ff,#1c86cf 50%,#0b3a63)'],
+        [pick3('Три языка','Үч тил','Three languages'),pick3('Документы и сайт на кыргызском и русском.','Документтер жана сайт кыргыз жана орус тилдеринде.','Documents and site in Kyrgyz and Russian.'),'radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 50%,#d99400)'],
+        [pick3('ИИ под вашу школу','Мектебиңизге ИИ','AI for your school'),pick3('Впишет школу, ФИО, номер приказа; перепишет по документу министерства.','Мектепти, аты-жөнүн, буйрук номерин жазат; министрликтин документи боюнча кайра жазат.','Fills in school, names, order number; rewrites from a ministry document.'),'radial-gradient(circle at 32% 28%,#c8ffe6,#22c08a 50%,#0f7d58)'],
+        [pick3('Удобная оплата','Ыңгайлуу төлөм','Easy payment'),pick3('В сомах: QR через приложение банка или карта. Данные карт мы не храним.','Сом менен жергиликтүү төлөм. Карта маалыматын сактабайбыз.','Local payment in KGS. We never store card data.'),'radial-gradient(circle at 32% 28%,#ffd2cc,#f0605a 50%,#b8322d)'],
+        [pick3('Превью до покупки','Сатып алуудан мурун превью','Preview before buying'),pick3('Страницы с водяным знаком — видно, что покупаете.','Суу белгиси бар барактар — эмне алып жатканыңыз көрүнөт.','Watermarked pages show what you buy.'),'radial-gradient(circle at 32% 28%,#c8e8ff,#1c86cf 50%,#0b3a63)'],
+        [pick3('Навсегда в кабинете','Кабинетте түбөлүк','Kept in your account'),pick3('Купленное хранится в «Моих документах», скачать можно снова.','Сатып алынгандар «Менин документтеримде» сакталат, кайра жүктөсө болот.','Purchases stay in “My documents” for re-download.'),'radial-gradient(circle at 32% 28%,#fff6cf,#ffc93c 50%,#d99400)']
+      ].map(([t1,d,ball])=>({ t:t1, d, ball })),
+      showContact: S.contact, hideContact: !S.contact,
+      reveal:()=>{ const m={ ...this.state.msgs }; m.ai=[...m.ai,{ me:false, text:t.handoff }]; this.setState({ contact:true, msgs:m }); },
+      openChat:()=>this.setState({ chatOpen:true, chatTab:'ai' }),
+      msgs: [{ me:false, text:greet }, ...S.msgs[S.chatTab]].map(m=>({ text:m.text, side:m.me?'flex-end':'flex-start', bg:m.me?'#0d7bc4':'#fff', fg:m.me?'#fff':'#0f1f33' })),
+      draft:S.draft, onDraft:(e)=>this.setState({ draft:e.target.value }), send:sendMsg
+    };
+  }
+}
+
+DCLite.mount(Component, document.getElementById('app'), document.getElementById('tpl').textContent);
+</script>
+</body></html>

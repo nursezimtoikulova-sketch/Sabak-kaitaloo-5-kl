@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mugalim Market — админ-панель</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eef4fb}
+a{color:#0f1f33;text-decoration:none}
+.btn{transition:transform .2s;box-shadow:0 3px 0 rgba(6,30,56,.3)}.btn:hover{transform:translateY(-1px)}
+td,th{padding:12px 14px;text-align:left}
+</style>
+
+</head><body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+
+<div style="font-family:Nunito,'Segoe UI',sans-serif;color:#0f1f33;background:#eef4fb;min-height:100vh;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 240px;max-width:260px;background:#0b3a63;color:#c9def2;padding:22px 16px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box">
+<b style="color:#fff;font-size:19px;padding:0 8px 6px;display:flex;align-items:center;gap:10px"><svg style="flex:none" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 512 512" role="img" aria-label="Mugalim Market"><defs>
+<radialGradient id="hay" cx=".32" cy=".28" r=".78"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#d99400"/></radialGradient>
+<linearGradient id="habg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c86cf"/><stop offset=".55" stop-color="#0f5a96"/><stop offset="1" stop-color="#0b3a63"/></linearGradient>
+<pattern id="hagrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/></pattern>
+<filter id="hash" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#04182c" flood-opacity=".3"/></filter>
+</defs><defs><clipPath id="hac"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#hac)"><rect width="512" height="512" fill="url(#habg)"/><rect width="512" height="512" fill="url(#hagrid)"/><text x="262" y="372" text-anchor="middle" font-family="Fredoka,Nunito,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="360" fill="#ffffff">m</text><g transform="translate(160 182) rotate(-22) scale(.74)" filter="url(#hash)"><path d="M-60 26V66Q0 92 60 66V26Z" fill="#0b2a4a"/><path d="M0 -50L136 0L0 50L-136 0Z" fill="#0b2a4a" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/><path d="M0 0L-100 26V92" fill="none" stroke="#ffc93c" stroke-width="8" stroke-linecap="round"/><circle cx="-100" cy="100" r="15" fill="url(#hay)"/></g></g></svg>Mugalim <span style="color:#ffc93c">Admin</span></b>
+<span style="font-size:12px;padding:0 8px 14px;display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#22c08a"></span>2FA включена · {{roleName}}</span>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="7"><button onClick="{{n.pick}}" style="cursor:pointer;text-align:left;border:0;border-radius:12px;padding:11px 12px;font:800 14px Nunito,sans-serif;background:{{n.bg}};color:{{n.fg}};opacity:{{n.op}}">{{n.label}}</button></sc-for>
+<label style="margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;padding:8px">Посмотреть как роль
+<select onChange="{{onRole}}" style="border:0;border-radius:10px;padding:10px;font:800 13px Nunito,sans-serif"><option value="super">Super Admin</option><option value="admin">Administrator</option><option value="content">Content Manager</option></select></label>
+</aside>
+
+<main style="flex:999 1 600px;min-width:0;padding:28px 32px 60px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+<h1 style="margin:0;font-weight:900;font-size:32px">{{title}}</h1>
+<sc-if value="{{denied}}" hint-placeholder-val="{{false}}"><div style="background:#ffe1de;color:#8f2622;border-radius:16px;padding:18px;font-weight:800">Нет доступа: у роли «{{roleName}}» нет прав на этот раздел.</div></sc-if>
+
+<sc-if value="{{tDash}}" hint-placeholder-val="{{true}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#4a5b70;font-weight:800">{{k.l}}</span><b style="font-size:28px">{{k.v}}</b></div></sc-for>
+</div>
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<b>Доход по месяцам</b>
+<div style="height:160px;border-radius:12px;background:#f5f9fd;border:1px dashed #dbe6f2;display:flex;align-items:center;justify-content:center;color:#4a5b70;font-weight:700">График появится, когда будут продажи</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tPay}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff3cf;border-radius:14px;padding:12px 14px;font-size:14px">Сверьте поступление в банке или платёжном сервисе по номеру заказа и сумме, затем подтвердите. Документы откроются покупателю только после подтверждения.</div>
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:14px;min-width:640px">
+<thead><tr style="color:#4a5b70"><th>Заказ</th><th>Покупатель</th><th>Сумма</th><th>Чек</th><th>Действие</th></tr></thead>
+<tbody><sc-for list="{{pays}}" as="p" hint-placeholder-count="2"><tr style="border-top:1px solid #e3edf7"><td style="font-weight:800">{{p.n}}</td><td>{{p.u}}</td><td>[СУММА] сом</td><td><a href="#" style="color:#0d7bc4;font-weight:800">Открыть</a></td>
+<td><sc-if value="{{p.pending}}" hint-placeholder-val="{{true}}"><span style="display:flex;gap:8px"><button onClick="{{p.ok}}" class="btn" style="cursor:pointer;border:0;background:#22c08a;color:#062b1d;border-radius:10px;padding:9px 12px;font:900 13px Nunito,sans-serif">Подтвердить</button><button onClick="{{p.no}}" style="cursor:pointer;border:1px solid #dbe6f2;background:#fff;border-radius:10px;padding:9px 12px;font:800 13px Nunito,sans-serif">Отклонить</button></span></sc-if><sc-if value="{{p.done}}" hint-placeholder-val="{{false}}"><span style="background:{{p.bg}};color:{{p.fg}};border-radius:99px;padding:5px 10px;font-weight:800;font-size:12px">{{p.s}}</span></sc-if></td></tr></sc-for></tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{tProd}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;border-radius:12px;padding:12px 16px;font:900 14px Nunito,sans-serif">+ Добавить документ</button><span style="align-self:center;font-size:13px;color:#4a5b70">PDF, DOCX, XLSX, PPTX, ZIP · проверка типа, размера и на вирусы · оригинал в закрытом хранилище, превью отдельно</span></div>
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:14px;min-width:640px">
+<thead><tr style="color:#4a5b70"><th>Документ</th><th>Категория</th><th>Цена</th><th>Статус</th><th></th></tr></thead>
+<tbody><sc-for list="{{prods}}" as="p" hint-placeholder-count="4"><tr style="border-top:1px solid #e3edf7"><td style="font-weight:800">{{p.t}}</td><td>{{p.c}}</td><td>[ЦЕНА]</td><td><span style="background:#dcf5ea;color:#0f7d58;border-radius:99px;padding:4px 9px;font-weight:800;font-size:12px">Опубликован</span></td><td><a href="#" style="color:#0d7bc4;font-weight:800">Изменить</a> · <a href="#" style="color:#4a5b70;font-weight:800">В архив</a></td></tr></sc-for></tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{tPromo}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:13px">Код<input placeholder="KTP2026" style="border:1px solid #dbe6f2;border-radius:10px;padding:11px;font:700 14px Nunito,sans-serif"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:13px">Скидка, %<input placeholder="10" style="border:1px solid #dbe6f2;border-radius:10px;padding:11px;font:700 14px Nunito,sans-serif"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:13px">Действует до<input placeholder="31.12.2026" style="border:1px solid #dbe6f2;border-radius:10px;padding:11px;font:700 14px Nunito,sans-serif"></label>
+<button class="btn" style="cursor:pointer;border:0;background:#0d4f86;color:#fff;border-radius:10px;padding:12px;font:900 14px Nunito,sans-serif">Создать промокод</button>
+</div>
+</sc-if>
+
+<sc-if value="{{tUsers}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:560px">
+<thead><tr style="color:#4a5b70"><th>Пользователь</th><th>Роль</th><th>Заказов</th><th>Статус</th></tr></thead>
+<tbody><sc-for list="{{users}}" as="u" hint-placeholder-count="3"><tr style="border-top:1px solid #e3edf7"><td style="font-weight:800">{{u.n}}</td><td>{{u.r}}</td><td>{{u.o}}</td><td>{{u.s}}</td></tr></sc-for></tbody></table></div>
+</sc-if>
+
+<sc-if value="{{tLog}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff;border:1px solid #dbe6f2;border-radius:18px;padding:8px 0">
+<sc-for list="{{log}}" as="l" hint-placeholder-count="4"><div style="display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid #f0f4f9;font-size:14px;flex-wrap:wrap"><span style="color:#4a5b70;width:120px">{{l.t}}</span><b style="width:150px">{{l.who}}</b><span>{{l.what}}</span></div></sc-for>
+</div>
+</sc-if>
+</main>
+</div>
+</script>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab:'dash', role:'super', pays:{} }; }
+  renderVals() {
+    const S = this.state;
+    const roles = { super:'Super Admin', admin:'Administrator', content:'Content Manager' };
+    const access = { dash:['super','admin'], pay:['super','admin'], prod:['super','admin','content'], promo:['super','admin'], users:['super'], log:['super'] };
+    const tabs = [['dash','Обзор и статистика'],['pay','Проверка оплат'],['prod','Документы'],['promo','Скидки и промокоды'],['users','Пользователи и роли'],['log','Журнал действий']];
+    const can = (id) => access[id].includes(S.role);
+    const payRows = [{ id:1, n:'№ [1001]', u:'[учитель 1]' },{ id:2, n:'№ [1002]', u:'[учитель 2]' }];
+    return {
+      roleName: roles[S.role],
+      onRole:(e)=>this.setState({ role:e.target.value }),
+      nav: tabs.map(([id,label])=>({ label: can(id)?label:label+' · нет доступа', pick:()=>this.setState({ tab:id }), bg:S.tab===id?'#ffc93c':'transparent', fg:S.tab===id?'#0f1f33':'#c9def2', op: can(id)?1:.55 })),
+      title: (tabs.find(x=>x[0]===S.tab)||tabs[0])[1],
+      denied: !can(S.tab),
+      tDash:S.tab==='dash'&&can('dash'), tPay:S.tab==='pay'&&can('pay'), tProd:S.tab==='prod'&&can('prod'), tPromo:S.tab==='promo'&&can('promo'), tUsers:S.tab==='users'&&can('users'), tLog:S.tab==='log'&&can('log'),
+      kpis: [{ l:'Доход за месяц', v:'— сом' },{ l:'Заказов', v:'—' },{ l:'Ждут проверки', v:String(payRows.filter(r=>!S.pays[r.id]).length) },{ l:'Документов', v:'—' }],
+      pays: payRows.map(r=>{ const st=S.pays[r.id]; return { ...r, pending:!st, done:!!st, s: st==='ok'?'Подтверждено':'Отклонено', bg: st==='ok'?'#dcf5ea':'#ffe1de', fg: st==='ok'?'#0f7d58':'#8f2622', ok:()=>this.setState({ pays:{ ...this.state.pays, [r.id]:'ok' } }), no:()=>this.setState({ pays:{ ...this.state.pays, [r.id]:'no' } }) }; }),
+      prods: [{ t:'КТП «Англис тили» 7 класс', c:'КТП' },{ t:'КТП «Математика» 1 класс', c:'КТП' },{ t:'Поурочный план II — Информатика 5–9', c:'Поурочные планы' },{ t:'Приказ — шаблон с ИИ', c:'Приказы' }],
+      users: [{ n:'[владелец]', r:'Super Admin', o:'—', s:'2FA' },{ n:'[учитель 1]', r:'Customer', o:'1', s:'Почта подтверждена' },{ n:'[учитель 2]', r:'Customer', o:'1', s:'Почта подтверждена' }],
+      log: [{ t:'[время]', who:'Super Admin', what:'Вход в панель (2FA)' },{ t:'[время]', who:'Administrator', what:'Подтверждена оплата заказа № [1001]' },{ t:'[время]', who:'Content Manager', what:'Загружен файл КТП «Математика» 1 класс' },{ t:'[время]', who:'Система', what:'Заблокированы попытки входа с одного адреса' }]
+    };
+  }
+}
+
+DCLite.mount(Component, document.getElementById('app'), document.getElementById('tpl').textContent);
+</script>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mugalim Market — игра на весь экран</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet"><style>body{margin:0;background:#07223d}.ans{transition:transform .15s,filter .15s}.ans:hover{transform:translateY(-3px);filter:brightness(1.08)}.ans:focus-visible,.gb:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}</style>
+</head><body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+<div style="font-family:Nunito,'Segoe UI',sans-serif;color:#fff;background:radial-gradient(120% 90% at 20% 0%,#1c86cf 0%,#0d4f86 40%,#07223d 100%);min-height:100vh;box-sizing:border-box;padding:28px 40px 36px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<a href="index.html" style="color:#fff;text-decoration:none;font-weight:900;font-size:22px;display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:50%;background:#ffc93c;box-shadow:0 0 18px #ffc93c"></span>mugalım · игры</a>
+<span style="background:#ffc93c;color:#0f1f33;font-weight:900;font-size:13px;letter-spacing:.1em;border-radius:99px;padding:6px 12px">ПРИМЕР</span>
+<span style="color:#a9c8e6;font-weight:700;font-size:15px">{{topic}}</span>
+<div style="margin-left:auto;display:flex;gap:12px;align-items:center">
+<span style="font-weight:900;font-size:20px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px">Вопрос {{qn}} / {{qt}}</span>
+<span style="font-weight:900;font-size:20px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px">Очки: {{score}}</span>
+<button class="gb" onClick="{{full}}" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;font:900 17px Nunito,sans-serif;border-radius:14px;padding:12px 18px;display:flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f1f33" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>{{fullLabel}}</button>
+</div>
+</div>
+<div style="height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:{{bar}};background:linear-gradient(90deg,#ffc93c,#ff8a00);border-radius:99px"></div></div>
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<div style="animation:pop .3s ease;flex:1;display:flex;flex-direction:column;gap:26px">
+<div style="background:#fff;color:#0f1f33;border-radius:28px;padding:44px 48px;text-align:center;font-weight:900;font-size:52px;line-height:1.15;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)">{{q}}</div>
+<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<sc-for list="{{answers}}" as="a" hint-placeholder-count="4">
+<button class="ans" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="cursor:pointer;border:4px solid {{a.ring}};background:{{a.bg}};color:#fff;border-radius:24px;padding:26px 30px;font:900 38px Nunito,sans-serif;display:flex;align-items:center;gap:22px;text-align:left;min-height:130px;opacity:{{a.op}}"><span style="flex:none;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:32px">{{a.k}}</span>{{a.t}}</button>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:16px;min-height:64px">
+<span style="font-weight:900;font-size:28px;color:{{fbColor}}">{{fb}}</span>
+<sc-if value="{{answered}}" hint-placeholder-val="{{false}}"><button class="gb" onClick="{{next}}" style="margin-left:auto;cursor:pointer;border:0;background:#fff;color:#0d4f86;font:900 24px Nunito,sans-serif;border-radius:16px;padding:16px 28px">{{nextLabel}} →</button></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="animation:pop .3s ease;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center">
+<div style="font-weight:900;font-size:30px;color:#ffc93c;letter-spacing:.1em">ИТОГ</div>
+<div style="font-weight:900;font-size:120px;line-height:1">{{score}} / {{qt}}</div>
+<div style="font-weight:800;font-size:26px;color:#c9def2">Молодцы! Игру можно запустить заново или выбрать другую тему.</div>
+<button class="gb" onClick="{{restart}}" style="cursor:pointer;border:0;background:#ffc93c;color:#0f1f33;font:900 26px Nunito,sans-serif;border-radius:18px;padding:18px 34px">Сыграть ещё раз</button>
+</div>
+</sc-if>
+<div style="color:#a9c8e6;font-size:15px;font-weight:700">Пример викторины. Учитель выбирает тему из КТП, игра открывается в новой вкладке и разворачивается на весь экран проектора. Ученики отвечают вслух или с телефонов.</div>
+</div></script>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, pick: -1, score: 0, done: false }; }
+  renderVals() {
+    const S = this.state;
+    const Q = [
+      ['Столица Кыргызской Республики?', ['Ош', 'Бишкек', 'Нарын', 'Каракол'], 1],
+      ['Самое большое озеро Кыргызстана?', ['Сон-Куль', 'Чатыр-Куль', 'Иссык-Куль', 'Сары-Челек'], 2],
+      ['Сколько будет 7 × 8?', ['54', '56', '64', '48'], 1]
+    ];
+    const cur = Q[Math.min(S.i, Q.length - 1)];
+    const answered = S.pick >= 0;
+    const colors = ['#e8202a', '#0d7bc4', '#f59e0b', '#22a06b'];
+    const answers = cur[1].map((t, k) => {
+      const right = k === cur[2], mine = k === S.pick;
+      return { t, k: 'ABCD'[k], pressed: mine ? 'true' : 'false',
+        bg: colors[k], ring: answered && right ? '#ffffff' : answered && mine ? '#0f1f33' : 'transparent',
+        op: answered && !right && !mine ? '.45' : '1',
+        pick: () => { if (this.state.pick >= 0) return; this.setState({ pick: k, score: this.state.score + (k === cur[2] ? 1 : 0) }); } };
+    });
+    const last = S.i >= Q.length - 1;
+    return {
+      topic: 'Тема: Кыргызстан и математика · 5 класс',
+      qn: Math.min(S.i + 1, Q.length), qt: Q.length, score: S.score,
+      bar: Math.round(((S.done ? Q.length : S.i + (answered ? 1 : 0)) / Q.length) * 100) + '%',
+      playing: !S.done, done: S.done, q: cur[0], answers, answered,
+      fb: !answered ? 'Выберите ответ' : S.pick === cur[2] ? 'Верно!' : 'Неверно. Правильный ответ: ' + cur[1][cur[2]],
+      fbColor: !answered ? '#c9def2' : S.pick === cur[2] ? '#7ee2a8' : '#ffb4b4',
+      nextLabel: last ? 'Итог' : 'Следующий вопрос',
+      next: () => last ? this.setState({ done: true }) : this.setState({ i: this.state.i + 1, pick: -1 }),
+      restart: () => this.setState({ i: 0, pick: -1, score: 0, done: false }),
+      fullLabel: 'На весь экран',
+      full: () => { try { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen(); } catch (e) {} }
+    };
+  }
+}
+
+DCLite.mount(Component, document.getElementById('app'), document.getElementById('tpl').textContent);
+</script>
+</body></html>
